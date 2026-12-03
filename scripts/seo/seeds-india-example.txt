@@ -1,0 +1,15 @@
+# One seed keyword per line. Lines starting with # are ignored.
+# Used by: python keyword_research.py research --seeds-file seeds-india-example.txt
+
+hard water stains on glass
+does water softener remove TDS
+how to prevent hard water stains
+how often to replace water softener
+hard water soap scum
+do salt free water softeners work
+maintenance free water softener
+hard water vs soft water for cooking
+water softener maintenance cost
+Surat hard water
+Nagpur hard water
+Chandigarh hard water

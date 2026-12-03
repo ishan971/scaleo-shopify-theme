@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scale-O | SEO &amp; GEO Report · November 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+    :root {
+      --ink: #0B1B2E;
+      --ink-soft: #2A3F55;
+      --ink-muted: #5B6B7C;
+      --surface: #F3F8FD;
+      --surface-2: #E7F1FB;
+      --border: #C9DBEE;
+      --accent: #0C7FDF;
+      --accent-mid: #0A6BC4;
+      --accent-deep: #1A2B4A;
+      --accent-soft: rgba(12, 127, 223, 0.10);
+      --white: #FFFFFF;
+      --page-pad: 44px;
+      --page-h: 297mm;
+      --page-w: 210mm;
+      --green: #15803D;
+      --green-bg: #ECFDF5;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-pale: #F0F7FF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: var(--ink);
+      background: #D6E4F2;
+    }
+
+    @page { size: A4; margin: 0; }
+
+    .page {
+      width: var(--page-w);
+      height: var(--page-h);
+      margin: 0 auto 20px;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page.cover {
+      background:
+        radial-gradient(ellipse 90% 70% at 108% -8%, rgba(12, 127, 223, 0.22) 0%, transparent 58%),
+        radial-gradient(ellipse 75% 55% at -10% 108%, rgba(10, 107, 196, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 40% 40%, rgba(247, 251, 255, 0.9) 0%, transparent 70%),
+        linear-gradient(165deg, #F7FBFF 0%, #FFFFFF 42%, #EAF3FC 78%, #F3F8FD 100%);
+    }
+    .page.cover::before {
+      content: "";
+      position: absolute;
+      top: -70px; right: -50px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(12, 127, 223, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page.cover::after {
+      content: "";
+      position: absolute;
+      bottom: 50px; left: -50px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 43, 74, 0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .page-inner {
+      padding: var(--page-pad);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+    .page-inner > * { flex-shrink: 0; }
+    .page-inner.fill-page { justify-content: space-between; }
+    .page-inner.compact { padding: 34px 40px 40px; }
+
+    @media print {
+      body { background: white; margin: 0; }
+      .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+      .page:last-child { page-break-after: auto; break-after: auto; }
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 20px;
+      right: var(--page-pad);
+      font-size: 8pt;
+      color: var(--ink-muted);
+    }
+
+    .hero-accent-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent-deep) 0%, var(--accent) 55%, #3BA0F0 100%);
+    }
+
+    .doc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .doc-header.compact { margin-bottom: 12px; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 46px; height: 46px; flex-shrink: 0; display: block; object-fit: contain; }
+    .brand-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: var(--accent);
+    }
+    .brand-name span {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 7.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .doc-meta { text-align: right; font-size: 8pt; color: var(--ink-muted); line-height: 1.65; }
+    .doc-meta strong { color: var(--ink); font-weight: 600; }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .page.cover .doc-header { position: relative; z-index: 1; }
+    .eyebrow {
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: 27pt;
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      max-width: 96%;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-lead { font-size: 10.5pt; line-height: 1.65; color: var(--ink-soft); max-width: 540px; margin-bottom: 24px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 7.5pt;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .tag.accent { background: var(--accent-soft); border-color: rgba(12, 127, 223, 0.28); color: var(--accent-mid); }
+    .cover-brand-sub { font-size: 9pt; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    .cover-logo-wrap { width: 88px; height: 88px; margin-bottom: 18px; }
+    .cover-logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .section-label {
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-title { font-family: "Outfit", sans-serif; font-size: 18pt; font-weight: 700; line-height: 1.18; margin-bottom: 8px; }
+    .section-title.sm { font-size: 15pt; }
+    .section-intro { font-size: 9pt; color: var(--ink-soft); line-height: 1.5; margin-bottom: 12px; }
+
+    .exec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .exec-card {
+      border: 1px solid #B7D4F0;
+      border-radius: 10px;
+      padding: 11px;
+      background: linear-gradient(180deg, #EAF4FD 0%, #FFFFFF 42%);
+      position: relative;
+      overflow: hidden;
+    }
+    .exec-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #3BA0F0);
+    }
+    .exec-card h4 {
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #D2E5F6;
+      color: var(--accent-mid);
+    }
+    .exec-card ul { list-style: none; }
+    .exec-card li {
+      font-size: 7pt;
+      margin-bottom: 5px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      padding-left: 11px;
+      position: relative;
+    }
+    .exec-card li:last-child { margin-bottom: 0; }
+    .exec-card li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 5px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; margin-bottom: 10px; }
+    table.data-table th {
+      background: var(--accent-deep);
+      color: #fff;
+      padding: 7px 8px;
+      text-align: left;
+      font-size: 6.5pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    table.data-table td {
+      padding: 5.5px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+    table.data-table tr:nth-child(even) td { background: var(--surface); }
+    table.data-table td strong { color: var(--ink); }
+    .data-table tr.group-row td {
+      background: var(--accent-soft);
+      font-weight: 700;
+      color: var(--accent-mid);
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 7px 8px;
+    }
+    .data-table td.num, .data-table th.num { text-align: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 6.5pt;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .badge.plan { background: #EFF6FF; color: var(--accent-mid); }
+    .badge.live { background: #DBEAFE; color: #1D4ED8; }
+    .badge.warn { background: var(--amber-bg); color: var(--amber); }
+
+    .alert { border-radius: 8px; padding: 9px 12px; font-size: 8pt; line-height: 1.5; margin-bottom: 10px; }
+    .alert-green { background: var(--green-bg); border-left: 3px solid var(--green); color: #0E4A24; }
+    .alert-blue { background: #EEF6FF; border-left: 3px solid var(--accent); color: #0B3A66; }
+    .alert-amber { background: var(--amber-bg); border-left: 3px solid var(--amber); color: #78350F; }
+    .alert strong { font-weight: 700; display: inline; }
+    .alert .alert-title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 8.2pt;
+    }
+    .alert-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .alert-metrics li {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      font-size: 7.6pt;
+      line-height: 1.4;
+    }
+    .alert-metrics .m-label { font-weight: 600; color: #0E4A24; }
+    .alert-metrics .m-value { color: #0E4A24; }
+    .alert-metrics .m-note {
+      display: block;
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      font-size: 7.2pt;
+      opacity: 0.9;
+    }
+
+    .rec-box {
+      background: var(--amber-pale);
+      border: 1px solid rgba(12, 127, 223, 0.22);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 7.8pt;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .rec-box strong {
+      color: var(--accent-mid);
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .term-grid, .pillars-row, .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .term-card, .pillar-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      background: var(--surface);
+    }
+    .term-card h4 { font-size: 8pt; font-weight: 700; color: var(--accent-mid); margin-bottom: 4px; }
+    .pillar-card h4 { font-size: 8pt; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .term-card p, .pillar-card p { font-size: 7.2pt; color: var(--ink-soft); line-height: 1.45; }
+    .pillar-card .letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-family: "Outfit", sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      background: var(--surface);
+    }
+    .kpi-value { font-family: "Outfit", sans-serif; font-size: 13pt; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+    .kpi-label { font-size: 6.5pt; color: var(--ink-muted); font-weight: 500; line-height: 1.3; }
+
+    .check-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-bottom: 12px; }
+    .check-list li { font-size: 8pt; color: var(--ink-soft); padding-left: 16px; position: relative; line-height: 1.4; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; font-size: 8pt; }
+
+    .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .compare-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface); }
+    .compare-card.now { background: linear-gradient(180deg, #EAF4FD 0%, #FFFFFF 60%); border-color: #B7D4F0; }
+    .compare-card h4 {
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .compare-card.now h4 { color: var(--accent-mid); }
+    .compare-card ul { list-style: none; }
+    .compare-card li { font-size: 7.4pt; color: var(--ink-soft); line-height: 1.4; margin-bottom: 4px; padding-left: 11px; position: relative; }
+    .compare-card li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    .cluster-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .cluster-card { border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; background: var(--surface); }
+    .cluster-card h4 { font-size: 8pt; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .cluster-card p { font-size: 7pt; color: var(--ink-soft); line-height: 1.4; }
+    .cluster-card .kw { display: block; margin-top: 6px; font-size: 6.5pt; font-weight: 600; color: var(--accent-mid); }
+
+    .link-map { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); margin-bottom: 10px; }
+    .link-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 7.4pt; }
+    .link-row:last-child { border-bottom: none; }
+    .link-row .from { font-weight: 700; color: var(--accent-deep); }
+    .link-row .to { color: var(--ink-soft); }
+    .link-row .to span {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 1px 8px;
+      margin: 0 4px 3px 0;
+      font-size: 6.8pt;
+    }
+
+    .quote-card {
+      border-left: 3px solid var(--accent);
+      background: #fff;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      font-size: 7.6pt;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 10px;
+      box-shadow: 0 0 0 1px var(--border) inset;
+    }
+    .quote-card .q-label { font-size: 6.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 4px; display: block; }
+
+    .proof-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); margin-bottom: 10px; position: relative; }
+    .proof-wrap img { display: block; width: 100%; height: auto; max-height: 200mm; object-fit: contain; object-position: top center; background: #fff; }
+    .proof-caption { padding: 8px 10px; font-size: 7pt; color: var(--ink-soft); line-height: 1.4; border-top: 1px solid var(--border); background: #fff; }
+    .proof-placeholder {
+      display: none;
+      height: 150mm;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 8.5pt;
+      background: repeating-linear-gradient(45deg, #F3F8FD, #F3F8FD 12px, #EAF3FC 12px, #EAF3FC 24px);
+    }
+    .proof-placeholder strong { color: var(--accent-deep); font-size: 10pt; }
+    .proof-placeholder code { font-size: 8pt; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+    .proof-wrap.missing img { display: none; }
+    .proof-wrap.missing .proof-placeholder { display: flex; }
+
+    .steps-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface); margin-bottom: 10px; }
+    .steps-box ol { margin: 0; padding-left: 16px; }
+    .steps-box li { font-size: 7.5pt; color: var(--ink-soft); line-height: 1.45; margin-bottom: 4px; }
+    .steps-box li:last-child { margin-bottom: 0; }
+    code {
+      font-size: 7pt;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0 4px;
+    }
+
+    .footer-note { font-size: 7pt; color: var(--ink-muted); line-height: 1.4; margin-top: 6px; }
+
+    .thanks-page { justify-content: space-between; }
+    .thanks-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 28px 0 20px; }
+    .thanks-hero .thanks-label { font-size: 9pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .thanks-hero h1 { font-family: "Outfit", sans-serif; font-size: 42pt; font-weight: 700; line-height: 1.05; margin-bottom: 16px; max-width: 92%; }
+    .thanks-hero h1 em { font-style: normal; color: var(--accent); }
+    .thanks-hero .thanks-lead { font-size: 11pt; line-height: 1.55; color: var(--ink-soft); max-width: 460px; }
+    .cta-box { background: #100C0A; color: #fff; border-radius: 12px; padding: 22px 26px; text-align: center; margin-top: 8px; }
+    .cta-box h3 { font-family: "Outfit", sans-serif; font-size: 16pt; font-weight: 600; margin-bottom: 8px; line-height: 1.2; }
+    .cta-box p { font-size: 8.5pt; color: rgba(255,255,255,0.72); margin-bottom: 14px; line-height: 1.5; }
+    .cta-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 18px; font-size: 8.5pt; }
+    .cta-links a { color: #FF5C28; text-decoration: none; font-weight: 600; }
+    .pp-mark { width: 46px; height: 46px; flex-shrink: 0; display: block; }
+  </style>
+
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="page cover">
+  <div class="page-inner fill-page">
+    <header class="doc-header">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">
+          Scale-O
+          <span>SEO &amp; GEO Report &middot; November 2026</span>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <strong>Website</strong><br>
+        scale-o.com<br><br>
+        <strong>Brand</strong><br>
+        Scale-O<br><br>
+        <strong>Document</strong> &middot; Confidential<br>
+        <strong>Date</strong> 1 December 2026
+      </div>
+    </header>
+    <section class="hero">
+      <p class="cover-brand-sub">www.scale-o.com</p>
+      <div class="cover-logo-wrap">
+        <img src="scale-o-logo.png" alt="Scale-O">
+      </div>
+      <p class="eyebrow">Month 4 &middot; Content Engine &middot; India Tank Homes</p>
+      <h1>12 new articles for Diwali stains, pipes, plants &amp; <em>tier-2 cities</em>.</h1>
+      <p class="hero-lead">
+        What we delivered for Scale-O in November: fresh keyword research, 12 blog topics mapped to India autocomplete demand,
+        client review swaps handled, and 12 long-form articles with complete on-page SEO. All 12 are live on scale-o.com.
+      </p>
+      <div class="hero-tags">
+        <span class="tag accent">Keyword research</span>
+        <span class="tag accent">12 live blogs</span>
+        <span class="tag accent">On-page SEO</span>
+        <span class="tag accent">E-E-A-T framework</span>
+        <span class="tag accent">GEO &amp; AI readiness</span>
+      </div>
+    </section>
+  </div>
+  <div class="hero-accent-bar"></div>
+</div>
+
+<!-- PAGE 2: EXEC SUMMARY -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Executive summary</strong> &middot; November</div>
+    </header>
+    <p class="section-label">Overview</p>
+    <h2 class="section-title sm">November at a glance.</h2>
+    <p class="section-intro">
+      October expanded winter and city clusters. November rode Diwali cleaning week, owned stain causes and pipes trust queries,
+      added plants + drinking compare + salt-free disadvantages, then shipped Indore, Coimbatore and Lucknow problem blogs
+      (blogs only; no new city pages this month). Client reviewed topics on 29 Oct; three swaps applied before draft.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">12</div><div class="kpi-label">New blog URLs<br>published</div></div>
+      <div class="kpi-box"><div class="kpi-value">12</div><div class="kpi-label">Unique primary<br>keywords</div></div>
+      <div class="kpi-box"><div class="kpi-value">3k+</div><div class="kpi-label">Words per post<br>(client brief)</div></div>
+      <div class="kpi-box"><div class="kpi-value">+36%</div><div class="kpi-label">Clicks last<br>28 days</div></div>
+    </div>
+    <div class="alert alert-green" style="margin-top:2px;">
+      <span class="alert-title">Search is compounding</span>
+      <ul class="alert-metrics">
+        <li><span class="m-label">Last 28 days</span><span class="m-value">1.1k clicks (+36%) · 101k impressions (+85%)</span></li>
+        <li><span class="m-label">3-month window</span><span class="m-value">2.6k clicks · 191k impressions</span></li>
+        <li><span class="m-label">Last 7 days</span><span class="m-value">333 clicks · 32.8k impressions</span></li>
+        <li><span class="m-label">Single-URL cases</span><span class="m-value">hardness 338 · geyser 161 · whole-house softener 112 clicks</span></li>
+        <li><span class="m-note">Full charts on pages 13–22.</span></li>
+      </ul>
+    </div>
+    <div class="exec-grid">
+      <div class="exec-card">
+        <h4>Research</h4>
+        <ul>
+          <li>India autocomplete + SERP checks</li>
+          <li>One primary = one URL lock</li>
+          <li>Diwali timing for N1 (8 Nov)</li>
+          <li>Cannibalization vs Aug/Sep/Oct live posts</li>
+        </ul>
+      </div>
+      <div class="exec-card">
+        <h4>Content</h4>
+        <ul>
+          <li>12 paste packs in docs/November/Blog</li>
+          <li>Benefits, before/after, Why Scale-O</li>
+          <li>Mini / Semi / Centi + plans + trial</li>
+          <li>No em dashes; honest product claims</li>
+        </ul>
+      </div>
+      <div class="exec-card">
+        <h4>SEO &amp; GEO</h4>
+        <ul>
+          <li>Primary in title, H1, intro, H2s, FAQ</li>
+          <li>Answer-first short answers</li>
+          <li>City blogs cite CGWB-style trails carefully</li>
+          <li>BlogPosting / FAQ schema via theme</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">02</span>
+</div>
+
+<!-- PAGE 3: BUILDS ON OCT -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Strategy</strong> &middot; Month on month</div>
+    </header>
+    <p class="section-label">Context</p>
+    <h2 class="section-title sm">How November builds on October.</h2>
+    <p class="section-intro">November did not rewrite October work. It added Diwali stains, causes, pipes, choose/new-house, toilet, plants, disadvantages, drinking, and three new tier-2 cities.</p>
+    <div class="compare-row">
+      <div class="compare-card">
+        <h4>October 2026 (expand)</h4>
+        <ul>
+          <li>12 blogs: shower, whole house, geyser, hardness, solar, bathing, side effects, lifespan, dandruff, Hyd / Jaipur / Chennai</li>
+          <li>All 12 at 3,000+ words</li>
+          <li>AI Overview cite on lifespan guide</li>
+        </ul>
+      </div>
+      <div class="compare-card now">
+        <h4>November 2026 (season + trust + cities)</h4>
+        <ul>
+          <li>12 blogs: Diwali stains, causes, pipes, how to choose, new house, toilet, plants, salt-free disadvantages, drinking, Indore / Coimbatore / Lucknow</li>
+          <li>All 12 at 3,000+ words; all live</li>
+          <li>City blogs only (no city pages this month)</li>
+        </ul>
+      </div>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Metric</th><th class="num">Oct</th><th class="num">Nov</th><th class="num">Running*</th></tr></thead>
+      <tbody>
+        <tr><td><strong>New blog primary keywords locked</strong></td><td class="num">12</td><td class="num">12</td><td class="num"><strong>40+</strong></td></tr>
+        <tr><td><strong>Long-form 3,000+ word posts</strong></td><td class="num">12</td><td class="num">12</td><td class="num"><strong>32+</strong></td></tr>
+        <tr><td><strong>City hard-water problem blogs</strong></td><td class="num">3</td><td class="num">3</td><td class="num"><strong>9</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="footer-note">*Running totals include August evergreen + September + October + November blog primaries (approximate programme count). City blogs: Delhi, Ahmedabad, Pune, Hyd, Jaipur, Chennai, Indore, Coimbatore, Lucknow.</p>
+  </div>
+  <span class="page-number">03</span>
+</div>
+
+<!-- PAGE 4: BLOG TITLES -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; Blog &amp; keyword list</div>
+    </header>
+    <p class="section-label">Area 01</p>
+    <h2 class="section-title sm">November blog titles &amp; primary keywords.</h2>
+    <p class="section-intro">Full list of the 12 posts shipped in November: publish date, H1 title, primary keyword. One primary per URL. All verified live 1 Dec 2026.</p>
+    <table class="data-table" style="font-size:6.2pt;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Blog title (H1)</th>
+          <th>Primary keyword</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>N1</td><td>2 Nov</td><td><strong>Hard Water Stains Before Diwali: Bathroom Clean That Lasts</strong></td><td>hard water stains before diwali</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N2</td><td>4 Nov</td><td><strong>What Causes Hard Water Stains on Taps and Tiles</strong></td><td>what causes hard water stains</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N3</td><td>6 Nov</td><td><strong>Does Hard Water Damage Pipes in Indian Homes?</strong></td><td>does hard water damage pipes</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N4</td><td>12 Nov</td><td><strong>How to Choose a Water Softener for Home in India</strong></td><td>how to choose water softener for home</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N5</td><td>13 Nov</td><td><strong>Water Softener for a New House: Fit It From Day One</strong></td><td>water softener for new house</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N6</td><td>16 Nov</td><td><strong>Hard Water Toilet Stains: Ring, Bowl and Tank Marks</strong></td><td>hard water toilet stains</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N7</td><td>18 Nov</td><td><strong>Is Hard Water Bad for Plants: Garden and Pot Care</strong></td><td>is hard water bad for plants</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N8</td><td>19 Nov</td><td><strong>Salt Free Water Softener Disadvantages: Honest Pros and Cons</strong></td><td>salt free water softener disadvantages</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N9</td><td>23 Nov</td><td><strong>Hard Water vs Soft Water for Drinking: What Matters</strong></td><td>hard water vs soft water for drinking</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N10</td><td>25 Nov</td><td><strong>Indore Hard Water: Tank Homes and Borewell Supply</strong></td><td>Indore hard water</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N11</td><td>27 Nov</td><td><strong>Coimbatore Hard Water: Hard-Rock Borewells and Scale</strong></td><td>Coimbatore hard water</td><td><span class="badge live">Live</span></td></tr>
+        <tr><td>N12</td><td>30 Nov</td><td><strong>Lucknow Hard Water: Borewell Suburbs and Tank Homes</strong></td><td>Lucknow hard water</td><td><span class="badge live">Live</span></td></tr>
+      </tbody>
+    </table>
+    <div class="cluster-row">
+      <div class="cluster-card"><h4>Seasonal / bathroom</h4><p>Diwali stains, causes, toilet marks for cleaning and festival searches.</p><span class="kw">N1 · N2 · N6</span></div>
+      <div class="cluster-card"><h4>Trust / commercial</h4><p>Pipes, how to choose, new house, plants, disadvantages, drinking.</p><span class="kw">N3 · N4 · N5 · N7 · N8 · N9</span></div>
+      <div class="cluster-card"><h4>City expansion</h4><p>Indore, Coimbatore, Lucknow after Hyd / Jaipur / Chennai.</p><span class="kw">N10 · N11 · N12</span></div>
+    </div>
+  </div>
+  <span class="page-number">04</span>
+</div>
+
+<!-- PAGE 5: URLS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; URLs</div>
+    </header>
+    <p class="section-label">Area 01</p>
+    <h2 class="section-title sm">Live URL handles (November).</h2>
+    <p class="section-intro">Exact Shopify handles used. HTTP-verified live on scale-o.com (1 Dec 2026).</p>
+    <table class="data-table" style="font-size:6.8pt;">
+      <thead><tr><th>#</th><th>Handle</th><th>Full path</th></tr></thead>
+      <tbody>
+        <tr><td>N1</td><td><code>hard-water-stains-before-diwali</code></td><td>/blogs/articles/hard-water-stains-before-diwali</td></tr>
+        <tr><td>N2</td><td><code>what-causes-hard-water-stains</code></td><td>/blogs/articles/what-causes-hard-water-stains</td></tr>
+        <tr><td>N3</td><td><code>does-hard-water-damage-pipes</code></td><td>/blogs/articles/does-hard-water-damage-pipes</td></tr>
+        <tr><td>N4</td><td><code>how-to-choose-water-softener-for-home</code></td><td>/blogs/articles/how-to-choose-water-softener-for-home</td></tr>
+        <tr><td>N5</td><td><code>water-softener-for-new-house</code></td><td>/blogs/articles/water-softener-for-new-house</td></tr>
+        <tr><td>N6</td><td><code>hard-water-toilet-stains</code></td><td>/blogs/articles/hard-water-toilet-stains</td></tr>
+        <tr><td>N7</td><td><code>is-hard-water-bad-for-plants</code></td><td>/blogs/articles/is-hard-water-bad-for-plants</td></tr>
+        <tr><td>N8</td><td><code>salt-free-water-softener-disadvantages</code></td><td>/blogs/articles/salt-free-water-softener-disadvantages</td></tr>
+        <tr><td>N9</td><td><code>hard-water-vs-soft-water-for-drinking</code></td><td>/blogs/articles/hard-water-vs-soft-water-for-drinking</td></tr>
+        <tr><td>N10</td><td><code>indore-hard-water</code></td><td>/blogs/articles/indore-hard-water</td></tr>
+        <tr><td>N11</td><td><code>coimbatore-hard-water</code></td><td>/blogs/articles/coimbatore-hard-water</td></tr>
+        <tr><td>N12</td><td><code>lucknow-hard-water</code></td><td>/blogs/articles/lucknow-hard-water</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="page-number">05</span>
+</div>
+
+<!-- PAGE 6: KEYWORD MAP -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; Keyword map</div>
+    </header>
+    <p class="section-label">Area 01</p>
+    <h2 class="section-title sm">12 keywords mapped: intent &amp; value.</h2>
+    <p class="section-intro">Primary keywords only. Secondaries live in H2s and FAQs (next page). Volume bands are India estimates from autocomplete depth, not invented Keyword Planner numbers.</p>
+    <table class="data-table" style="font-size:6.3pt;">
+      <thead><tr><th>#</th><th>Primary keyword</th><th>Intent</th><th>Band</th><th>Biz value</th></tr></thead>
+      <tbody>
+        <tr class="group-row"><td colspan="5">Seasonal / bathroom cluster</td></tr>
+        <tr><td>N1</td><td><strong>hard water stains before diwali</strong></td><td>Seasonal HowTo</td><td>Med</td><td>High</td></tr>
+        <tr><td>N2</td><td><strong>what causes hard water stains</strong></td><td>Problem education</td><td>Med</td><td>High</td></tr>
+        <tr><td>N6</td><td><strong>hard water toilet stains</strong></td><td>Problem HowTo</td><td>Low–Med</td><td>Med–High</td></tr>
+        <tr class="group-row"><td colspan="5">Trust / commercial</td></tr>
+        <tr><td>N3</td><td><strong>does hard water damage pipes</strong></td><td>Problem / trust</td><td>Med</td><td>Very high</td></tr>
+        <tr><td>N4</td><td><strong>how to choose water softener for home</strong></td><td>Commercial</td><td>Med</td><td>High</td></tr>
+        <tr><td>N5</td><td><strong>water softener for new house</strong></td><td>Commercial</td><td>Low–Med</td><td>High</td></tr>
+        <tr><td>N7</td><td><strong>is hard water bad for plants</strong></td><td>Problem</td><td>Med</td><td>Med</td></tr>
+        <tr><td>N8</td><td><strong>salt free water softener disadvantages</strong></td><td>Objection</td><td>Low–Med</td><td>Very high</td></tr>
+        <tr><td>N9</td><td><strong>hard water vs soft water for drinking</strong></td><td>Problem</td><td>Med</td><td>Med</td></tr>
+        <tr class="group-row"><td colspan="5">City problem blogs</td></tr>
+        <tr><td>N10</td><td><strong>Indore hard water</strong></td><td>Local</td><td>Low–Med</td><td>High</td></tr>
+        <tr><td>N11</td><td><strong>Coimbatore hard water</strong></td><td>Local</td><td>Low–Med</td><td>High</td></tr>
+        <tr><td>N12</td><td><strong>Lucknow hard water</strong></td><td>Local</td><td>Low–Med</td><td>High</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="page-number">06</span>
+</div>
+
+<!-- PAGE 7: SECONDARIES -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; Secondary keywords</div>
+    </header>
+    <p class="section-label">Area 01</p>
+    <h2 class="section-title sm">Secondary keywords used per post.</h2>
+    <p class="section-intro">Each secondary appears in at least one H2/H3 or FAQ plus body copy. Primaries stay unique across the site.</p>
+    <table class="data-table" style="font-size:6.0pt;">
+      <thead><tr><th>#</th><th>Primary</th><th>Secondaries used</th></tr></thead>
+      <tbody>
+        <tr><td>N1</td><td>hard water stains before diwali</td><td>diwali bathroom cleaning; diwali cleaning tips hard water; remove hard water stains for diwali</td></tr>
+        <tr><td>N2</td><td>what causes hard water stains</td><td>why hard water stains; why does hard water stain; hard water deposits; what do hard water stains look like</td></tr>
+        <tr><td>N3</td><td>does hard water damage pipes</td><td>does hard water damage plumbing; hard water scale in pipes; hard water deposits in pipes; does hard water affect pipes</td></tr>
+        <tr><td>N4</td><td>how to choose water softener for home</td><td>how to choose water softener size; water softener for home India; best water softener type for home</td></tr>
+        <tr><td>N5</td><td>water softener for new house</td><td>water softener for new home; best water softener for new home; water softener for house tank</td></tr>
+        <tr><td>N6</td><td>hard water toilet stains</td><td>hard water toilet ring; hard water toilet cleaner; hard water toilet bowl</td></tr>
+        <tr><td>N7</td><td>is hard water bad for plants</td><td>is hard water safe for plants; harmful for plants; bad for indoor plants; hard water for garden plants</td></tr>
+        <tr><td>N8</td><td>salt free water softener disadvantages</td><td>salt free water softener pros and cons; salt free water softener cons; disadvantages of salt free softener</td></tr>
+        <tr><td>N9</td><td>hard water vs soft water for drinking</td><td>hard water or soft water for drinking; which is better for drinking; is soft water safe to drink</td></tr>
+        <tr><td>N10</td><td>Indore hard water</td><td>does Indore have hard water; Indore water hard or soft; Indore borewell water</td></tr>
+        <tr><td>N11</td><td>Coimbatore hard water</td><td>does Coimbatore have hard water; Coimbatore water hard or soft; Coimbatore borewell water</td></tr>
+        <tr><td>N12</td><td>Lucknow hard water</td><td>does Lucknow have hard water; Lucknow water hard or soft; Lucknow borewell water</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="page-number">07</span>
+</div>
+
+<!-- PAGE 8: SEO TITLES -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; On-page titles</div>
+    </header>
+    <p class="section-label">Area 02</p>
+    <h2 class="section-title sm">On-page SEO: title &amp; meta for all 12.</h2>
+    <p class="section-intro">Primary at the front of every SEO title and meta. Titles 45–60 characters where possible; metas 145–160. Sourced from November paste packs.</p>
+    <table class="data-table" style="font-size:6.0pt;">
+      <thead><tr><th>#</th><th>SEO title</th><th class="num">Title</th><th class="num">Meta</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>N1</td><td>Hard Water Stains Before Diwali: Bathroom Guide</td><td class="num">47</td><td class="num">150</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N2</td><td>What Causes Hard Water Stains on Taps and Tiles</td><td class="num">47</td><td class="num">146</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N3</td><td>Does Hard Water Damage Pipes? India Home Guide</td><td class="num">46</td><td class="num">148</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N4</td><td>How to Choose Water Softener for Home in India</td><td class="num">46</td><td class="num">150</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N5</td><td>Water Softener for New House: Day-One Tank Guide</td><td class="num">48</td><td class="num">146</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N6</td><td>Hard Water Toilet Stains: Ring and Bowl Cleaning Guide</td><td class="num">54</td><td class="num">150</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N7</td><td>Is Hard Water Bad for Plants? India Garden Guide</td><td class="num">48</td><td class="num">147</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N8</td><td>Salt Free Water Softener Disadvantages: Pros and Cons</td><td class="num">53</td><td class="num">148</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N9</td><td>Hard Water vs Soft Water for Drinking: Clear Guide</td><td class="num">50</td><td class="num">149</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N10</td><td>Indore Hard Water Guide for Tank Homes | Scale-O</td><td class="num">48</td><td class="num">151</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N11</td><td>Coimbatore Hard Water for Borewell Tank Homes</td><td class="num">45</td><td class="num">146</td><td><span class="badge">Done</span></td></tr>
+        <tr><td>N12</td><td>Lucknow Hard Water Guide for Tank Homes | Scale-O</td><td class="num">49</td><td class="num">148</td><td><span class="badge">Done</span></td></tr>
+      </tbody>
+    </table>
+    <p class="section-label" style="margin-top:4px;">Example meta (N3)</p>
+    <div class="quote-card"><span class="q-label">does hard water damage pipes · 148 characters</span>Does hard water damage pipes in Indian homes? How scale builds in fittings and lines, copper vs PVC notes, and how a tank insert slows new deposits.</div>
+  </div>
+  <span class="page-number">08</span>
+</div>
+
+<!-- PAGE 9: PLACEMENT -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; Placement &amp; locks</div>
+    </header>
+    <p class="section-label">Area 02</p>
+    <h2 class="section-title sm">Where each keyword is placed.</h2>
+    <table class="data-table" style="font-size:7pt;">
+      <thead><tr><th>Placement</th><th>Primary</th><th>Secondaries</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>SEO title</strong></td><td>Exact at the front</td><td>Optional</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Meta description</strong></td><td>Exact at the front</td><td>1–2 terms</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>H1</strong></td><td>Exact or very close</td><td>No</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>First 100 words</strong></td><td>Once in Short answer</td><td>Yes</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>H2s</strong></td><td>≥2 incl. FAQ H2</td><td>H2/H3</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Body</strong></td><td>6–8 exact mentions</td><td>Natural</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>FAQ H3</strong></td><td>One question</td><td>Yes</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Excerpt + image ALT</strong></td><td>Exact</td><td>Light</td><td><span class="badge">12/12</span></td></tr>
+      </tbody>
+    </table>
+    <p class="section-label" style="margin-top:6px;">No clash with Aug / Sep / Oct owners</p>
+    <table class="data-table" style="font-size:6.4pt;">
+      <thead><tr><th>Already owned</th><th>Owner</th><th>November rule</th></tr></thead>
+      <tbody>
+        <tr><td>how to remove hard water stains</td><td>Sep S1</td><td>N1 owns Diwali timing; N2 owns causes</td></tr>
+        <tr><td>hard water vs soft for bathing</td><td>Oct O6</td><td>N9 owns drinking only</td></tr>
+        <tr><td>water softener side effects</td><td>Oct O7</td><td>N8 owns salt-free product disadvantages</td></tr>
+        <tr><td>Chennai / Hyd / Jaipur hard water</td><td>Oct</td><td>N10–N12 are Indore / Coimbatore / Lucknow only</td></tr>
+        <tr><td>best water softener in [city]</td><td>City pages (where live)</td><td>No new city pages in November</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="page-number">09</span>
+</div>
+
+<!-- PAGE 10: QUALITY -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO Work</strong> &middot; Content quality</div>
+    </header>
+    <p class="section-label">Area 03</p>
+    <h2 class="section-title sm">Every November blog built to one standard.</h2>
+    <div class="steps-box">
+      <ol>
+        <li><strong>Short answer</strong> in the first paragraph (Google / AI quote zone).</li>
+        <li><strong>Problem explained</strong> for Indian overhead-tank homes.</li>
+        <li><strong>Before vs after table</strong> in HTML.</li>
+        <li><strong>Benefits + Why Scale-O</strong> with honest limits.</li>
+        <li><strong>Mini / Semi / Centi</strong> + plans + 6-month trial CTAs.</li>
+        <li><strong>FAQ</strong> in real question language; no em dashes.</li>
+      </ol>
+    </div>
+    <table class="data-table" style="font-size:6.3pt;">
+      <thead><tr><th>#</th><th>Blog</th><th class="num">Words</th><th class="num">H2</th><th class="num">FAQs</th><th class="num">PDP</th><th class="num">Blog links</th></tr></thead>
+      <tbody>
+        <tr><td>N1</td><td>Diwali stains</td><td class="num">3,841</td><td class="num">16</td><td class="num">8</td><td class="num">9</td><td class="num">13</td></tr>
+        <tr><td>N2</td><td>What causes stains</td><td class="num">3,099</td><td class="num">13</td><td class="num">8</td><td class="num">9</td><td class="num">20</td></tr>
+        <tr><td>N3</td><td>Damage pipes</td><td class="num">3,084</td><td class="num">14</td><td class="num">8</td><td class="num">9</td><td class="num">18</td></tr>
+        <tr><td>N4</td><td>How to choose</td><td class="num">3,003</td><td class="num">13</td><td class="num">8</td><td class="num">9</td><td class="num">24</td></tr>
+        <tr><td>N5</td><td>New house</td><td class="num">3,075</td><td class="num">13</td><td class="num">8</td><td class="num">9</td><td class="num">23</td></tr>
+        <tr><td>N6</td><td>Toilet stains</td><td class="num">3,050</td><td class="num">14</td><td class="num">8</td><td class="num">9</td><td class="num">22</td></tr>
+        <tr><td>N7</td><td>Plants</td><td class="num">3,183</td><td class="num">13</td><td class="num">8</td><td class="num">9</td><td class="num">16</td></tr>
+        <tr><td>N8</td><td>Salt-free disadvantages</td><td class="num">3,022</td><td class="num">12</td><td class="num">16</td><td class="num">9</td><td class="num">26</td></tr>
+        <tr><td>N9</td><td>Drinking compare</td><td class="num">3,010</td><td class="num">14</td><td class="num">8</td><td class="num">9</td><td class="num">23</td></tr>
+        <tr><td>N10</td><td>Indore hard water</td><td class="num">3,004</td><td class="num">13</td><td class="num">8</td><td class="num">9</td><td class="num">36</td></tr>
+        <tr><td>N11</td><td>Coimbatore hard water</td><td class="num">3,000</td><td class="num">13</td><td class="num">8</td><td class="num">9</td><td class="num">37</td></tr>
+        <tr><td>N12</td><td>Lucknow hard water</td><td class="num">3,053</td><td class="num">13</td><td class="num">9</td><td class="num">9</td><td class="num">33</td></tr>
+      </tbody>
+    </table>
+    <p class="footer-note">Word counts = article body HTML with tags stripped (1 Dec 2026). Em dash count = 0 on all 12. All posts clear the 3,000-word client brief.</p>
+  </div>
+  <span class="page-number">10</span>
+</div>
+
+<!-- PAGE 11: EEAT -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>SEO &amp; GEO</strong> &middot; Trust &amp; links</div>
+    </header>
+    <p class="section-label">Area 03</p>
+    <h2 class="section-title sm">E-E-A-T + internal linking.</h2>
+    <div class="pillars-row">
+      <div class="pillar-card"><h4><span class="letter">E</span>Experience</h4><p>Diwali guest bathrooms, toilet rings, new-house handover, garden pots, Indore / Coimbatore / Lucknow tank-home patterns.</p></div>
+      <div class="pillar-card"><h4><span class="letter">E</span>Expertise</h4><p>Stain chemistry, pipes vs fittings honesty, salt-free limits, plants vs salt sodium, drinking vs RO split, hard-rock / alluvial city notes.</p></div>
+    </div>
+    <div class="pillars-row">
+      <div class="pillar-card"><h4><span class="letter">A</span>Authority</h4><p>USGS hardness links, CGWB-style city trails (no fake colony TDS), live Aug–Oct siblings, PDPs, plans, trial.</p></div>
+      <div class="pillar-card"><h4><span class="letter">T</span>Trust</h4><p>No soft-water feel promises for Scale-O; no medical cures; no overnight crust dissolve; no invented prices.</p></div>
+    </div>
+    <div class="link-map">
+      <div class="link-row"><div class="from">N1 Diwali</div><div class="to"><span>S1 remove</span><span>N2 causes</span><span>O1 shower</span></div></div>
+      <div class="link-row"><div class="from">N3 Pipes</div><div class="to"><span>O2 whole house</span><span>O3 geyser</span><span>Install</span></div></div>
+      <div class="link-row"><div class="from">N4 Choose</div><div class="to"><span>N5 new house</span><span>N8 disadvantages</span><span>Salt types</span></div></div>
+      <div class="link-row"><div class="from">N7 Plants</div><div class="to"><span>O7 side effects</span><span>N9 drinking</span><span>Plans</span></div></div>
+      <div class="link-row"><div class="from">N8 Disadvantages</div><div class="to"><span>Salt-free vs salt</span><span>How to choose</span><span>Trial</span></div></div>
+      <div class="link-row"><div class="from">N10–N12 Cities</div><div class="to"><span>S5 borewell</span><span>Sibling cities</span><span>Trial</span></div></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">108</div><div class="kpi-label">Product / PDP<br>link placements</div></div>
+      <div class="kpi-box"><div class="kpi-value">291</div><div class="kpi-label">Blog-to-blog<br>link placements</div></div>
+      <div class="kpi-box"><div class="kpi-value">12/12</div><div class="kpi-label">Plans + trial<br>CTA present</div></div>
+      <div class="kpi-box"><div class="kpi-value">12/12</div><div class="kpi-label">E-E-A-T checklist<br>on every post</div></div>
+    </div>
+  </div>
+  <span class="page-number">11</span>
+</div>
+
+<!-- PAGE 12: GEO -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>GEO</strong> &middot; AI readiness</div>
+    </header>
+    <p class="section-label">Area 04</p>
+    <h2 class="section-title sm">GEO: written so AI engines can quote Scale-O.</h2>
+    <p class="section-intro">Same GEO layer as September/October, applied to all 12 November posts.</p>
+    <table class="data-table" style="font-size:7pt;">
+      <thead><tr><th>GEO element</th><th>What we did</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>Answer-first opening</strong></td><td>Bold Short answer on every post</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Question-style FAQs</strong></td><td>100+ FAQ H3s in natural ask language</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>HTML comparison tables</strong></td><td>Before/after and supply-mix tables AI can parse</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Consistent brand facts</strong></td><td>Salt-free chelation, 6-month life, Mini/Semi/Centi, no soft strip claim</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Cited sources</strong></td><td>USGS hardness; CGWB-style city trails without fake colony TDS</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>BlogPosting + FAQ schema</strong></td><td>Theme templates from earlier months</td><td><span class="badge">12/12</span></td></tr>
+      </tbody>
+    </table>
+    <div class="quote-card"><span class="q-label">N3 · short answer extract</span>Does hard water damage pipes in Indian homes? It mainly builds mineral scale that narrows fittings, aerators, shower branches and geyser inlets. Scale-O conditions hardness minerals in a private overhead tank so new hard scale forms more slowly. It does not dissolve years of crust overnight.</div>
+    <div class="two-col">
+      <div class="term-card"><h4>Why honesty helps GEO</h4><p>Stating limits (does not soften like salt, not a drinking filter, not plant fertiliser) makes pages safer for AI to cite than overclaiming competitors.</p></div>
+      <div class="term-card"><h4>Client review loop</h4><p>N2 / N3 / N7 topic swaps applied before paste packs shipped; rejected softener-vs-filter and bathroom softener never published.</p></div>
+    </div>
+    <div class="alert alert-blue">
+      <span class="alert-title">Compounding note</span>
+      October’s lifespan guide already earned a Google AI Overview cite for Scale-O. November posts follow the same answer-first pattern so new URLs can enter the same citation path after indexing.
+      Sitewide search clicks are already rising (next page).
+    </div>
+  </div>
+  <span class="page-number">12</span>
+</div>
+
+<!-- PAGE 13: GSC CLICKS GROWTH -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Search clicks</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Search clicks are already climbing.</h2>
+    <p class="section-intro">
+      Google Search Console performance for scale-o.com · <strong>30 Aug 2026 to 22 Nov 2026</strong>.
+      Total web search clicks in this window: <strong>2,603</strong>. Daily clicks moved from roughly the low-20s at the end of August into the high-40s / near-60 band by late November.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">2,603</div><div class="kpi-label">Total web search<br>clicks in window</div></div>
+      <div class="kpi-box"><div class="kpi-value">~20</div><div class="kpi-label">Daily clicks near<br>30 Aug start</div></div>
+      <div class="kpi-box"><div class="kpi-value">~50–60</div><div class="kpi-label">Daily peaks by<br>late November</div></div>
+      <div class="kpi-box"><div class="kpi-value">↑</div><div class="kpi-label">Clear upward<br>trend line</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">What this shows</span>
+      The content engine is compounding the right way: Aug evergreen + Sep/Oct/Nov blogs keep earning more search clicks over time, not a flat line after publish.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-clicks-growth-aug-nov.png" alt="Google Search Console performance chart: 2,603 total web search clicks from 30 Aug 2026 to 22 Nov 2026 with clear upward trend">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · Total web search clicks · 30/08/2026 to 22/11/2026 · scale-o.com
+      </div>
+    </div>
+  </div>
+  <span class="page-number">13</span>
+</div>
+
+<!-- PAGE 14: GSC INSIGHTS LAST 28 DAYS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Last 28 days</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Last 28 days: clicks +36%, impressions +85%.</h2>
+    <p class="section-intro">
+      Google Search Console Insights · <strong>Last 28 days</strong>. Sitewide search demand is rising fast:
+      <strong>1.1k clicks (+36%)</strong> and <strong>101k impressions (+85%)</strong> vs the previous period.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">1.1k</div><div class="kpi-label">Clicks<br>+36%</div></div>
+      <div class="kpi-box"><div class="kpi-value">101k</div><div class="kpi-label">Impressions<br>+85%</div></div>
+      <div class="kpi-box"><div class="kpi-value">221</div><div class="kpi-label">Hardness levels<br>+89% clicks</div></div>
+      <div class="kpi-box"><div class="kpi-value">+111%</div><div class="kpi-label">Whole-house blog<br>clicks growth</div></div>
+    </div>
+    <table class="data-table" style="font-size:6.5pt;">
+      <thead><tr><th>Top content (28 days)</th><th class="num">Clicks</th><th class="num">Change</th></tr></thead>
+      <tbody>
+        <tr><td><strong>water-hardness-levels</strong> (Oct blog)</td><td class="num">221</td><td class="num">+89%</td></tr>
+        <tr><td><strong>Semi PDP</strong> (1000L–1500L)</td><td class="num">117</td><td class="num">+44%</td></tr>
+        <tr><td><strong>Homepage</strong></td><td class="num">106</td><td class="num">−9%</td></tr>
+        <tr><td><strong>geyser-descaling</strong> (Oct blog)</td><td class="num">102</td><td class="num">+73%</td></tr>
+        <tr><td><strong>whole-house-water-softener-india</strong> (Oct blog)</td><td class="num">76</td><td class="num">+111%</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-green">
+      <span class="alert-title">What this proves</span>
+      Blog guides published in October are now among the top click drivers, while impressions nearly doubled. That is the compounding path we want for the November library too.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-insights-last-28-days.png" alt="GSC Insights last 28 days: 1.1k clicks +36%, 101k impressions +85%, top pages hardness levels geyser whole house">
+      <div class="proof-caption">
+        <strong>Google Search Console · Insights</strong> · Last 28 days · Clicks +36% · Impressions +85%
+      </div>
+    </div>
+  </div>
+  <span class="page-number">14</span>
+</div>
+
+<!-- PAGE 15: GSC INSIGHTS LAST 7 DAYS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Last 7 days</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Last 7 days: still rising week on week.</h2>
+    <p class="section-intro">
+      Google Search Console Insights · <strong>Last 7 days</strong>. Momentum continued into the most recent week:
+      <strong>333 clicks (+8%)</strong> and <strong>32.8k impressions (+17%)</strong> vs the previous 7 days.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">333</div><div class="kpi-label">Clicks<br>+8%</div></div>
+      <div class="kpi-box"><div class="kpi-value">32.8k</div><div class="kpi-label">Impressions<br>+17%</div></div>
+      <div class="kpi-box"><div class="kpi-value">72</div><div class="kpi-label">Hardness levels<br>top blog</div></div>
+      <div class="kpi-box"><div class="kpi-value">+82%</div><div class="kpi-label">Whole-house blog<br>clicks growth</div></div>
+    </div>
+    <table class="data-table" style="font-size:6.5pt;">
+      <thead><tr><th>Top content (7 days)</th><th class="num">Clicks</th><th class="num">Change</th></tr></thead>
+      <tbody>
+        <tr><td><strong>water-hardness-levels</strong></td><td class="num">72</td><td class="num">+9%</td></tr>
+        <tr><td><strong>geyser-descaling</strong></td><td class="num">33</td><td class="num">+50%</td></tr>
+        <tr><td><strong>whole-house-water-softener-india</strong></td><td class="num">31</td><td class="num">+82%</td></tr>
+        <tr><td><strong>Homepage</strong></td><td class="num">28</td><td class="num">—</td></tr>
+        <tr><td><strong>Semi PDP</strong></td><td class="num">26</td><td class="num">−21%</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-green">
+      <span class="alert-title">Week-on-week read</span>
+      Even in a short 7-day window, impressions and clicks are still up. Blog pages (hardness, geyser, whole house) keep leading growth.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-insights-last-7-days.png" alt="GSC Insights last 7 days: 333 clicks +8%, 32.8k impressions +17%, top blogs hardness geyser whole house">
+      <div class="proof-caption">
+        <strong>Google Search Console · Insights</strong> · Last 7 days · Clicks +8% · Impressions +17%
+      </div>
+    </div>
+  </div>
+  <span class="page-number">15</span>
+</div>
+
+<!-- PAGE 16: GSC PERFORMANCE LAST 28 DAYS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Performance · 28 days</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">November window: clicks and impressions rising together.</h2>
+    <p class="section-intro">
+      Google Search Console · Performance on Search results · <strong>28 days</strong>
+      (02/11/2026 to 29/11/2026). Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">1.1k</div><div class="kpi-label">Total clicks</div></div>
+      <div class="kpi-box"><div class="kpi-value">101k</div><div class="kpi-label">Total impressions</div></div>
+      <div class="kpi-box"><div class="kpi-value">1.1%</div><div class="kpi-label">Average CTR</div></div>
+      <div class="kpi-box"><div class="kpi-value">6.9</div><div class="kpi-label">Average position</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Month read</span>
+      Daily clicks climbed from roughly the high-20s at the start of November toward ~50+ later in the month.
+      Impressions rose more smoothly from about ~2.8k/day toward ~5.8k/day by 29 Nov.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-last-28-days.png" alt="GSC Performance last 28 days Nov 2026: 1.1k clicks, 101k impressions, CTR 1.1%, position 6.9">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · 28 days · 02/11/2026–29/11/2026 · Clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">16</span>
+</div>
+
+<!-- PAGE 17: GSC PERFORMANCE 3 MONTHS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Performance · 3 months</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">3 months: content engine compounding hard.</h2>
+    <p class="section-intro">
+      Google Search Console · Performance on Search results · <strong>3 months</strong>
+      (from 30/08/2026 through late November). Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">2.6k</div><div class="kpi-label">Total clicks</div></div>
+      <div class="kpi-box"><div class="kpi-value">191k</div><div class="kpi-label">Total impressions</div></div>
+      <div class="kpi-box"><div class="kpi-value">1.4%</div><div class="kpi-label">Average CTR</div></div>
+      <div class="kpi-box"><div class="kpi-value">6.6</div><div class="kpi-label">Average position</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Programme read</span>
+      From late August into November, daily impressions grew from roughly ~1k toward ~6k, while clicks moved from the teens toward 50+.
+      The steeper climb from mid-October onward lines up with the October/November blog cadence.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-3-months.png" alt="GSC Performance 3 months: 2.6k clicks, 191k impressions, CTR 1.4%, position 6.6 from 30 Aug 2026">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · 3 months · from 30/08/2026 · Clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">17</span>
+</div>
+
+<!-- PAGE 18: GSC PERFORMANCE LAST 7 DAYS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Performance · 7 days</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Last 7 days: 333 clicks, 32.8k impressions.</h2>
+    <p class="section-intro">
+      Google Search Console · Performance on Search results · <strong>7 days</strong>
+      (23/11/2026 to 29/11/2026). Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">333</div><div class="kpi-label">Total clicks</div></div>
+      <div class="kpi-box"><div class="kpi-value">32.8k</div><div class="kpi-label">Total impressions</div></div>
+      <div class="kpi-box"><div class="kpi-value">1%</div><div class="kpi-label">Average CTR</div></div>
+      <div class="kpi-box"><div class="kpi-value">7.5</div><div class="kpi-label">Average position</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Week read</span>
+      Clicks opened near ~60 on 23 Nov, eased through mid-week, then recovered toward ~55 on 29 Nov.
+      Impressions stayed near ~4k early in the week, then climbed to about ~5.8k–6k by month end.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-last-7-days.png" alt="GSC Performance last 7 days: 333 clicks, 32.8k impressions, CTR 1%, position 7.5 from 23 to 29 Nov 2026">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · 7 days · 23/11/2026–29/11/2026 · Clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">18</span>
+</div>
+
+<!-- PAGE 19: GSC PERFORMANCE LAST 24 HOURS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Performance · 24 hours</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Last 24 hours: 38 clicks, 4.68k impressions.</h2>
+    <p class="section-intro">
+      Google Search Console · Performance on Search results · <strong>24 hours</strong>
+      (hourly from ~06:30 on 30/11/2026). Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">38</div><div class="kpi-label">Total clicks</div></div>
+      <div class="kpi-box"><div class="kpi-value">4.68k</div><div class="kpi-label">Total impressions</div></div>
+      <div class="kpi-box"><div class="kpi-value">0.8%</div><div class="kpi-label">Average CTR</div></div>
+      <div class="kpi-box"><div class="kpi-value">7.9</div><div class="kpi-label">Average position</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Day read</span>
+      Hourly impressions held roughly in the 200–300 band through the day before trailing into incomplete late hours (dotted line).
+      Clicks peaked around 5/hour at midday and late afternoon, consistent with a healthy daily run-rate into December.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-last-24-hours.png" alt="GSC Performance last 24 hours: 38 clicks, 4.68k impressions, CTR 0.8%, position 7.9 hourly from 30 Nov 2026">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · 24 hours · from 30/11/2026 · Hourly clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">19</span>
+</div>
+
+<!-- PAGE 20: GSC SINGLE URL — WATER HARDNESS LEVELS -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; One blog URL</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">One published guide. 338 clicks. Still climbing.</h2>
+    <p class="section-intro">
+      Filtered to a <strong>single URL</strong> only:
+      <a href="https://scale-o.com/blogs/articles/water-hardness-levels">scale-o.com/blogs/articles/water-hardness-levels</a>
+      · GSC Performance · <strong>3 months</strong> · Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">338</div><div class="kpi-label">Clicks<br>this URL alone</div></div>
+      <div class="kpi-box"><div class="kpi-value">39.8k</div><div class="kpi-label">Impressions<br>this URL alone</div></div>
+      <div class="kpi-box"><div class="kpi-value">5.3</div><div class="kpi-label">Average<br>position</div></div>
+      <div class="kpi-box"><div class="kpi-value">0.8%</div><div class="kpi-label">Average<br>CTR</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Why this matters for every old blog</span>
+      Flat near zero until mid-October, then a clear hockey-stick: daily impressions toward ~1.5k and clicks toward ~20 by late November.
+      That is one locked guide compounding after index. The same engine applies to Aug/Sep/Oct/Nov posts still ageing into rankings.
+      As more URLs mature, sitewide clicks and impressions rise the way pages 13–19 already show. Next page: the same pattern on geyser descaling.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-water-hardness-levels.png" alt="GSC Performance for water-hardness-levels URL only: 338 clicks, 39.8k impressions, CTR 0.8%, position 5.3 over 3 months with strong climb after mid-October">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · Page filter: /blogs/articles/water-hardness-levels · 3 months · Clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">20</span>
+</div>
+
+<!-- PAGE 21: GSC SINGLE URL — GEYSER DESCALING -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; One blog URL</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Second ranked guide: geyser descaling, still rising.</h2>
+    <p class="section-intro">
+      Filtered to a <strong>single URL</strong> only:
+      <a href="https://scale-o.com/blogs/articles/geyser-descaling">scale-o.com/blogs/articles/geyser-descaling</a>
+      · GSC Performance · <strong>3 months</strong> · Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">161</div><div class="kpi-label">Clicks<br>this URL alone</div></div>
+      <div class="kpi-box"><div class="kpi-value">8.99k</div><div class="kpi-label">Impressions<br>this URL alone</div></div>
+      <div class="kpi-box"><div class="kpi-value">5.3</div><div class="kpi-label">Average<br>position</div></div>
+      <div class="kpi-box"><div class="kpi-value">1.8%</div><div class="kpi-label">Average<br>CTR</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Same engine, second URL</span>
+      Flat until mid-October, then impressions climb toward ~375/day with click spikes up to ~9/day by late November.
+      Average position 5.3 with a stronger CTR (1.8%) than the hardness guide.
+      Two mature blogs already compounding; every locked Aug–Nov URL is on this path as Google keeps ranking the library up. Next page: whole-house softener India.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-geyser-descaling.png" alt="GSC Performance for geyser-descaling URL only: 161 clicks, 8.99k impressions, CTR 1.8%, position 5.3 over 3 months with climb after mid-October">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · Page filter: /blogs/articles/geyser-descaling · 3 months · Clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">21</span>
+</div>
+
+<!-- PAGE 22: GSC SINGLE URL — WHOLE HOUSE WATER SOFTENER INDIA -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; One blog URL</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Third ranked guide: whole-house softener India.</h2>
+    <p class="section-intro">
+      Filtered to a <strong>single URL</strong> only:
+      <a href="https://scale-o.com/blogs/articles/whole-house-water-softener-india">scale-o.com/blogs/articles/whole-house-water-softener-india</a>
+      · GSC Performance · <strong>3 months</strong> · Web search.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-value">112</div><div class="kpi-label">Clicks<br>this URL alone</div></div>
+      <div class="kpi-box"><div class="kpi-value">7.91k</div><div class="kpi-label">Impressions<br>this URL alone</div></div>
+      <div class="kpi-box"><div class="kpi-value">6.4</div><div class="kpi-label">Average<br>position</div></div>
+      <div class="kpi-box"><div class="kpi-value">1.4%</div><div class="kpi-label">Average<br>CTR</div></div>
+    </div>
+    <div class="alert alert-green">
+      <span class="alert-title">Commercial intent guide, same climb</span>
+      Flat until mid-October, then impressions accelerating toward ~450/day with click peaks near ~8/day by late November.
+      Average position 6.4 · CTR 1.4%. Together with hardness (338) and geyser (161), three locked blogs are already ranking up independently.
+      This is what the rest of the library does as each URL ages: more impressions, better positions, more clicks.
+    </div>
+    <div class="proof-wrap avoid-break">
+      <img src="gsc-performance-whole-house-water-softener-india.png" alt="GSC Performance for whole-house-water-softener-india URL only: 112 clicks, 7.91k impressions, CTR 1.4%, position 6.4 over 3 months with climb after mid-October">
+      <div class="proof-caption">
+        <strong>Google Search Console · Performance</strong> · Page filter: /blogs/articles/whole-house-water-softener-india · 3 months · Clicks + impressions
+      </div>
+    </div>
+  </div>
+  <span class="page-number">22</span>
+</div>
+
+<!-- PAGE 23: LIVE VERIFY -->
+<div class="page">
+  <div class="page-inner compact">
+    <header class="doc-header compact">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Proof</strong> &middot; Live verification</div>
+    </header>
+    <p class="section-label">Proof</p>
+    <h2 class="section-title sm">Live-site verification (1 Dec 2026).</h2>
+    <p class="section-intro">Checked with HTTP HEAD against scale-o.com and November paste packs in the repo. Click growth proof is on pages 13–22.</p>
+    <table class="data-table" style="font-size:7pt;">
+      <thead><tr><th>Check</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>Blog URL loads</strong></td><td>All 12 November handles return HTTP 200</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Unique primary keywords</strong></td><td>No overlap with Aug/Sep/Oct locked primaries</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>3,000+ word bodies</strong></td><td>All paste-pack bodies clear 3,000 words (N11 = 3,000)</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Em dashes</strong></td><td>Zero em dashes in all 12 HTML bodies</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>Commercial block</strong></td><td>Mini / Semi / Centi + plans + trial on every post</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>E-E-A-T checklist</strong></td><td>Experience / Expertise / Authority / Trust block on every pack</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>SEO title / meta lengths</strong></td><td>Titles 45–54; metas 146–151 (all in brief bands)</td><td><span class="badge">12/12</span></td></tr>
+        <tr><td><strong>No city pages invented</strong></td><td>Indore / Coimbatore / Lucknow blogs only this month</td><td><span class="badge">Pass</span></td></tr>
+        <tr><td><strong>GSC clicks trend</strong></td><td>2,603 total · Aug–Nov chart (page 13)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC Insights 28 / 7 days</strong></td><td>+36% / +85% and +8% / +17% (pages 14–15)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC Performance 28 days</strong></td><td>1.1k clicks · 101k impr. (page 16)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC Performance 3 months</strong></td><td>2.6k clicks · 191k impr. (page 17)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC Performance 7 days</strong></td><td>333 clicks · 32.8k impr. (page 18)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC Performance 24 hours</strong></td><td>38 clicks · 4.68k impr. (page 19)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC single URL (hardness)</strong></td><td>338 clicks · 39.8k impr. · pos 5.3 (page 20)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC single URL (geyser)</strong></td><td>161 clicks · 8.99k impr. · pos 5.3 (page 21)</td><td><span class="badge">Done</span></td></tr>
+        <tr><td><strong>GSC single URL (whole-house)</strong></td><td>112 clicks · 7.91k impr. · pos 6.4 (page 22)</td><td><span class="badge">Done</span></td></tr>
+      </tbody>
+    </table>
+    <div class="rec-box"><strong>Indexing habit</strong>Request indexing in GSC the same day each post goes live so new November URLs can join the upward clicks trend faster.</div>
+  </div>
+  <span class="page-number">23</span>
+</div>
+
+<!-- PAGE 24: THANKS -->
+<div class="page">
+  <div class="page-inner fill-page thanks-page">
+    <header class="doc-header">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="scale-o-logo.png" alt="Scale-O" width="46" height="46">
+        <div class="brand-name">Scale-O</div>
+      </div>
+      <div class="doc-meta"><strong>Scale-O</strong> &middot; November 2026</div>
+    </header>
+    <div class="thanks-hero">
+      <p class="thanks-label">Thank you</p>
+      <h1>November shipped.<br><em>December is next.</em></h1>
+      <p class="thanks-lead">
+        Twelve live guides, sitewide 2.6k clicks / 191k impressions over 3 months,
+        plus single-URL wins on hardness (338), geyser (161), and whole-house softener (112). Ready for December.
+      </p>
+    </div>
+    <div class="cta-box">
+      <h3>Questions on this report?</h3>
+      <p>We can walk through any keyword, title, live URL or the GSC Performance screenshots on a short call.</p>
+      <div class="cta-links">
+        <a href="https://scale-o.com">scale-o.com</a>
+        <a href="https://scale-o.com/blogs/articles">Articles</a>
+        <a href="https://scale-o.com/pages/water-softener-plans">Plans</a>
+      </div>
+    </div>
+    <div class="hero-accent-bar"></div>
+  </div>
+  <span class="page-number">24</span>
+</div>
+
+</body>
+</html>

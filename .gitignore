@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# DataForSEO local dumps (can contain paid research)
+scripts/seo/out/
+scripts/seo/__pycache__/
+**/__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

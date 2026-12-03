@@ -1,0 +1,1297 @@
+{
+  "fetched_at": "2026-12-03 11:14 UTC",
+  "location_code": 2356,
+  "language_code": "en",
+  "domain_checked": "scale-o.com",
+  "serp_depth": 20,
+  "volume_raw": {
+    "version": "0.1.20261117",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "3.8718 sec.",
+    "cost": 0.09,
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "tasks": [
+      {
+        "id": "12031112-1113-0367-0000-f3b2b1dffe88",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "3.6601 sec.",
+        "cost": 0.09,
+        "result_count": 12,
+        "path": [
+          "v3",
+          "keywords_data",
+          "google_ads",
+          "search_volume",
+          "live"
+        ],
+        "data": {
+          "api": "keywords_data",
+          "function": "search_volume",
+          "se": "google_ads",
+          "keywords": [
+            "hard water stains before diwali",
+            "what causes hard water stains",
+            "does hard water damage pipes",
+            "how to choose water softener for home",
+            "water softener for new house",
+            "hard water toilet stains",
+            "is hard water bad for plants",
+            "salt free water softener disadvantages",
+            "hard water vs soft water for drinking",
+            "indore hard water",
+            "coimbatore hard water",
+            "lucknow hard water"
+          ],
+          "location_code": 2356,
+          "language_code": "en",
+          "sort_by": "search_volume"
+        },
+        "result": [
+          {
+            "keyword": "hard water toilet stains",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": "HIGH",
+            "competition_index": 95,
+            "search_volume": 140,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": 0.06,
+            "monthly_searches": [
+              {
+                "year": 2026,
+                "month": 10,
+                "search_volume": 170
+              },
+              {
+                "year": 2026,
+                "month": 9,
+                "search_volume": 170
+              },
+              {
+                "year": 2026,
+                "month": 8,
+                "search_volume": 140
+              },
+              {
+                "year": 2026,
+                "month": 7,
+                "search_volume": 170
+              },
+              {
+                "year": 2026,
+                "month": 6,
+                "search_volume": 140
+              },
+              {
+                "year": 2026,
+                "month": 5,
+                "search_volume": 140
+              },
+              {
+                "year": 2026,
+                "month": 4,
+                "search_volume": 140
+              },
+              {
+                "year": 2026,
+                "month": 3,
+                "search_volume": 110
+              },
+              {
+                "year": 2026,
+                "month": 2,
+                "search_volume": 110
+              },
+              {
+                "year": 2026,
+                "month": 1,
+                "search_volume": 110
+              },
+              {
+                "year": 2025,
+                "month": 12,
+                "search_volume": 110
+              },
+              {
+                "year": 2025,
+                "month": 11,
+                "search_volume": 90
+              }
+            ]
+          },
+          {
+            "keyword": "what causes hard water stains",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": "LOW",
+            "competition_index": 0,
+            "search_volume": 10,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": [
+              {
+                "year": 2026,
+                "month": 10,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 9,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 8,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 7,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 6,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 5,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 4,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 3,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 2,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 1,
+                "search_volume": 10
+              },
+              {
+                "year": 2025,
+                "month": 12,
+                "search_volume": 10
+              },
+              {
+                "year": 2025,
+                "month": 11,
+                "search_volume": 10
+              }
+            ]
+          },
+          {
+            "keyword": "does hard water damage pipes",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": "LOW",
+            "competition_index": 0,
+            "search_volume": 10,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": [
+              {
+                "year": 2026,
+                "month": 10,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 9,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 8,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 7,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 6,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 5,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 4,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 3,
+                "search_volume": 0
+              },
+              {
+                "year": 2026,
+                "month": 2,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 1,
+                "search_volume": 10
+              },
+              {
+                "year": 2025,
+                "month": 12,
+                "search_volume": 10
+              },
+              {
+                "year": 2025,
+                "month": 11,
+                "search_volume": 10
+              }
+            ]
+          },
+          {
+            "keyword": "is hard water bad for plants",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": "LOW",
+            "competition_index": 0,
+            "search_volume": 10,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": [
+              {
+                "year": 2026,
+                "month": 10,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 9,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 8,
+                "search_volume": 20
+              },
+              {
+                "year": 2026,
+                "month": 7,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 6,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 5,
+                "search_volume": 20
+              },
+              {
+                "year": 2026,
+                "month": 4,
+                "search_volume": 20
+              },
+              {
+                "year": 2026,
+                "month": 3,
+                "search_volume": 20
+              },
+              {
+                "year": 2026,
+                "month": 2,
+                "search_volume": 10
+              },
+              {
+                "year": 2026,
+                "month": 1,
+                "search_volume": 10
+              },
+              {
+                "year": 2025,
+                "month": 12,
+                "search_volume": 10
+              },
+              {
+                "year": 2025,
+                "month": 11,
+                "search_volume": 10
+              }
+            ]
+          },
+          {
+            "keyword": "hard water stains before diwali",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "how to choose water softener for home",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "water softener for new house",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "salt free water softener disadvantages",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "hard water vs soft water for drinking",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "indore hard water",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "coimbatore hard water",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          },
+          {
+            "keyword": "lucknow hard water",
+            "spell": null,
+            "location_code": 2356,
+            "language_code": "en",
+            "search_partners": false,
+            "competition": null,
+            "competition_index": null,
+            "search_volume": null,
+            "low_top_of_page_bid": null,
+            "high_top_of_page_bid": null,
+            "cpc": null,
+            "monthly_searches": null
+          }
+        ]
+      }
+    ]
+  },
+  "intent_raw": {
+    "version": "0.1.20261117",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "0.1045 sec.",
+    "cost": 0.01344,
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "tasks": [
+      {
+        "id": "12031112-1113-0541-0000-0c39ddd8a095",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.0821 sec.",
+        "cost": 0.01344,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "search_intent",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "search_intent",
+          "se_type": "google",
+          "keywords": [
+            "hard water stains before diwali",
+            "what causes hard water stains",
+            "does hard water damage pipes",
+            "how to choose water softener for home",
+            "water softener for new house",
+            "hard water toilet stains",
+            "is hard water bad for plants",
+            "salt free water softener disadvantages",
+            "hard water vs soft water for drinking",
+            "indore hard water",
+            "coimbatore hard water",
+            "lucknow hard water"
+          ]
+        },
+        "result": [
+          {
+            "items_count": 12,
+            "items": [
+              {
+                "keyword": "hard water stains before diwali",
+                "keyword_intent": {
+                  "label": "transactional",
+                  "probability": 0.8924
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "what causes hard water stains",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 1
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "does hard water damage pipes",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 0.9999
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "how to choose water softener for home",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 0.7132
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "water softener for new house",
+                "keyword_intent": {
+                  "label": "transactional",
+                  "probability": 0.4259
+                },
+                "secondary_keyword_intents": [
+                  {
+                    "label": "commercial",
+                    "probability": 0.3061
+                  },
+                  {
+                    "label": "informational",
+                    "probability": 0.268
+                  }
+                ]
+              },
+              {
+                "keyword": "hard water toilet stains",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 0.8914
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "is hard water bad for plants",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 1
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "salt free water softener disadvantages",
+                "keyword_intent": {
+                  "label": "commercial",
+                  "probability": 0.7587
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "hard water vs soft water for drinking",
+                "keyword_intent": {
+                  "label": "commercial",
+                  "probability": 0.7749
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "indore hard water",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 0.9483
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "coimbatore hard water",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 0.9844
+                },
+                "secondary_keyword_intents": null
+              },
+              {
+                "keyword": "lucknow hard water",
+                "keyword_intent": {
+                  "label": "informational",
+                  "probability": 0.9485
+                },
+                "secondary_keyword_intents": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "serp_scaleo": {
+    "hard water stains before diwali": {
+      "cost": 0.0035,
+      "task_id": "12031112-1113-0139-0000-b7dce86d4db7",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 15
+      }
+    },
+    "what causes hard water stains": {
+      "cost": 0.0035,
+      "task_id": "12031113-1113-0139-0000-a275c4fab609",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 17
+      }
+    },
+    "does hard water damage pipes": {
+      "cost": 0.0035,
+      "task_id": "12031113-1113-0139-0000-fe22cf63d051",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 17
+      }
+    },
+    "how to choose water softener for home": {
+      "cost": 0.0035,
+      "task_id": "12031113-1113-0139-0000-a7406a44923b",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 18
+      }
+    },
+    "water softener for new house": {
+      "cost": 0.0035,
+      "task_id": "12031113-1113-0139-0000-39e49faf0997",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 17
+      }
+    },
+    "hard water toilet stains": {
+      "cost": 0.0035,
+      "task_id": "12031113-1113-0139-0000-8c859fda4ad6",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 16
+      }
+    },
+    "is hard water bad for plants": {
+      "cost": 0.0035,
+      "task_id": "12031114-1113-0139-0000-25726813b23e",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 16
+      }
+    },
+    "salt free water softener disadvantages": {
+      "cost": 0.0035,
+      "task_id": "12031114-1113-0139-0000-3ad1b5139e9e",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 19
+      }
+    },
+    "hard water vs soft water for drinking": {
+      "cost": 0.0035,
+      "task_id": "12031114-1113-0139-0000-29773c3956c1",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 16
+      }
+    },
+    "indore hard water": {
+      "cost": 0.0035,
+      "task_id": "12031114-1113-0139-0000-12237a174abb",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 18
+      }
+    },
+    "coimbatore hard water": {
+      "cost": 0.0035,
+      "task_id": "12031114-1113-0139-0000-3d8da4bb1cd4",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 18
+      }
+    },
+    "lucknow hard water": {
+      "cost": 0.0035,
+      "task_id": "12031115-1113-0139-0000-9c6793468b78",
+      "scaleo": {
+        "rank_absolute": null,
+        "rank_group": null,
+        "url": null,
+        "title": null,
+        "in_top": false,
+        "serp_depth_requested": 20,
+        "organic_count_returned": 18
+      }
+    }
+  },
+  "rows": [
+    {
+      "keyword": "hard water stains before diwali",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "transactional",
+      "main_intent_probability": 0.8924,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "hard-water-stains-before-diwali"
+    },
+    {
+      "keyword": "what causes hard water stains",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 1,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "what-causes-hard-water-stains"
+    },
+    {
+      "keyword": "does hard water damage pipes",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9999,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "does-hard-water-damage-pipes"
+    },
+    {
+      "keyword": "how to choose water softener for home",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.7132,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "how-to-choose-water-softener-for-home"
+    },
+    {
+      "keyword": "water softener for new house",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "transactional",
+      "main_intent_probability": 0.4259,
+      "secondary_intents": [
+        {
+          "label": "commercial",
+          "probability": 0.3061
+        },
+        {
+          "label": "informational",
+          "probability": 0.268
+        }
+      ],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "water-softener-for-new-house"
+    },
+    {
+      "keyword": "hard water toilet stains",
+      "search_volume": 140,
+      "volume_band": "Low-Med",
+      "priority": "Medium",
+      "competition": "HIGH",
+      "competition_index": 95,
+      "cpc": 0.06,
+      "main_intent": "informational",
+      "main_intent_probability": 0.8914,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "hard-water-toilet-stains"
+    },
+    {
+      "keyword": "is hard water bad for plants",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 1,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "is-hard-water-bad-for-plants"
+    },
+    {
+      "keyword": "salt free water softener disadvantages",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "commercial",
+      "main_intent_probability": 0.7587,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "salt-free-water-softener-disadvantages"
+    },
+    {
+      "keyword": "hard water vs soft water for drinking",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "commercial",
+      "main_intent_probability": 0.7749,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "hard-water-vs-soft-water-for-drinking"
+    },
+    {
+      "keyword": "indore hard water",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9483,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "indore-hard-water"
+    },
+    {
+      "keyword": "coimbatore hard water",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9844,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "coimbatore-hard-water"
+    },
+    {
+      "keyword": "lucknow hard water",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9485,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "lucknow-hard-water"
+    }
+  ],
+  "labs_overview": {
+    "cost": 0.0126,
+    "items": {
+      "does hard water damage pipes": {
+        "search_volume": 10,
+        "competition": 0,
+        "competition_level": "LOW",
+        "cpc": null,
+        "main_intent": "informational"
+      },
+      "hard water toilet stains": {
+        "search_volume": 140,
+        "competition": 0.95,
+        "competition_level": "HIGH",
+        "cpc": 0.06,
+        "main_intent": "informational"
+      },
+      "hard water vs soft water for drinking": {
+        "search_volume": 10,
+        "competition": 0,
+        "competition_level": "LOW",
+        "cpc": null,
+        "main_intent": "commercial"
+      },
+      "is hard water bad for plants": {
+        "search_volume": 10,
+        "competition": 0,
+        "competition_level": "LOW",
+        "cpc": null,
+        "main_intent": "informational"
+      },
+      "what causes hard water stains": {
+        "search_volume": 10,
+        "competition": 0,
+        "competition_level": "LOW",
+        "cpc": null,
+        "main_intent": "informational"
+      }
+    },
+    "note": "Labs keyword_overview returned only keywords present in Labs DB (5 of 12)."
+  },
+  "labs_ranked_keywords_filter": {
+    "cost": 0.012,
+    "total_matched": 0,
+    "note": "No exact matches for these 12 keywords in Labs ranked_keywords for scale-o.com (India/en)."
+  },
+  "rows_enriched": [
+    {
+      "keyword": "hard water stains before diwali",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "transactional",
+      "main_intent_probability": 0.8924,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "hard-water-stains-before-diwali",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    },
+    {
+      "keyword": "what causes hard water stains",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 1,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "what-causes-hard-water-stains",
+      "volume_source": "Google Ads",
+      "ads_search_volume": 10,
+      "labs_search_volume": 10
+    },
+    {
+      "keyword": "does hard water damage pipes",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9999,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "does-hard-water-damage-pipes",
+      "volume_source": "Google Ads",
+      "ads_search_volume": 10,
+      "labs_search_volume": 10
+    },
+    {
+      "keyword": "how to choose water softener for home",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.7132,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "how-to-choose-water-softener-for-home",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    },
+    {
+      "keyword": "water softener for new house",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "transactional",
+      "main_intent_probability": 0.4259,
+      "secondary_intents": [
+        {
+          "label": "commercial",
+          "probability": 0.3061
+        },
+        {
+          "label": "informational",
+          "probability": 0.268
+        }
+      ],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "water-softener-for-new-house",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    },
+    {
+      "keyword": "hard water toilet stains",
+      "search_volume": 140,
+      "volume_band": "Low-Med",
+      "priority": "Medium",
+      "competition": "HIGH",
+      "competition_index": 95,
+      "cpc": 0.06,
+      "main_intent": "informational",
+      "main_intent_probability": 0.8914,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "hard-water-toilet-stains",
+      "volume_source": "Google Ads",
+      "ads_search_volume": 140,
+      "labs_search_volume": 140
+    },
+    {
+      "keyword": "is hard water bad for plants",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 1,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "is-hard-water-bad-for-plants",
+      "volume_source": "Google Ads",
+      "ads_search_volume": 10,
+      "labs_search_volume": 10
+    },
+    {
+      "keyword": "salt free water softener disadvantages",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "commercial",
+      "main_intent_probability": 0.7587,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "salt-free-water-softener-disadvantages",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    },
+    {
+      "keyword": "hard water vs soft water for drinking",
+      "search_volume": 10,
+      "volume_band": "Low",
+      "priority": "Low",
+      "competition": "LOW",
+      "competition_index": 0,
+      "cpc": null,
+      "main_intent": "commercial",
+      "main_intent_probability": 0.7749,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "hard-water-vs-soft-water-for-drinking",
+      "volume_source": "Labs",
+      "ads_search_volume": null,
+      "labs_search_volume": 10
+    },
+    {
+      "keyword": "indore hard water",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9483,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "indore-hard-water",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    },
+    {
+      "keyword": "coimbatore hard water",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9844,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "coimbatore-hard-water",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    },
+    {
+      "keyword": "lucknow hard water",
+      "search_volume": null,
+      "volume_band": "unknown",
+      "priority": "Low",
+      "competition": null,
+      "competition_index": null,
+      "cpc": null,
+      "main_intent": "informational",
+      "main_intent_probability": 0.9485,
+      "secondary_intents": [],
+      "scaleo_rank_absolute": "not in top 20",
+      "scaleo_rank_group": null,
+      "scaleo_url": null,
+      "scaleo_title": null,
+      "expected_handle": "lucknow-hard-water",
+      "volume_source": "no data",
+      "ads_search_volume": null,
+      "labs_search_volume": null
+    }
+  ],
+  "fetched_at_enriched": "2026-12-03 11:18 UTC"
+}

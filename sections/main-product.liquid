@@ -135,7 +135,7 @@
           {%- endif -%}
         </div>
       </div>
-      <div class="m-main-product--info m:column {{ info_class }}{% if animated %} m-scroll-trigger animate--{{ animation_effect }}{% endif %}">
+      <div class="m-main-product--info m:column {{ info_class }}">
         <div class="m-product-info--wrapper m:text-color-body">
           {% render 'main-product-blocks', section: section, product: product %}
         </div>
@@ -144,6 +144,8 @@
         {{ product | json }}
       </script>
     </div>
+    {% render 'product-cartridge-pack', product: product, section: section %}
+    {% render 'product-specification', product: product %}
   </div>
 
   {% if section.settings.use_sticky_atc or section.settings.use_sticky_atc_on_mobile %}
@@ -339,6 +341,47 @@
       "id": "sticky_atc_compare",
       "label": "Show compare button",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Plan Features pack"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cartridge_pack",
+      "label": "Show Plan Features pack",
+      "default": true,
+      "info": "Pack count and benefit points come from each plan’s metafields. Price is the live plan price."
+    },
+    {
+      "type": "text",
+      "id": "cartridge_pack_heading",
+      "label": "Heading",
+      "default": "Plan Features"
+    },
+    {
+      "type": "text",
+      "id": "cartridge_pack_hint",
+      "label": "Status hint text",
+      "default": "Tap a cartridge to see when it arrives"
+    },
+    {
+      "type": "text",
+      "id": "cartridge_pack_per_label",
+      "label": "Per cartridge label",
+      "default": "per cartridge"
+    },
+    {
+      "type": "image_picker",
+      "id": "cartridge_pack_bg",
+      "label": "Card background",
+      "info": "Uses the water background image if empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "cartridge_pack_image",
+      "label": "Cartridge image",
+      "info": "Leave empty to use the built-in cartridge graphic."
     }
   ],
   "blocks": [
@@ -472,6 +515,13 @@
           "id": "show_quantity_selector",
           "default": true,
           "label": "Show quantity selector"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_secure_checkout",
+          "default": true,
+          "label": "Show Secure Checkout",
+          "info": "Shows payment icons under the buy buttons."
         },
         {
           "type": "checkbox",

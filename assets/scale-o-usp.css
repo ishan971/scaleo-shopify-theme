@@ -1,0 +1,32 @@
+.scale-o-usp-section {
+  overflow: hidden;
+}
+
+.so-usp--banner {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.so-usp__banner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  line-height: 0;
+}
+
+.so-usp__banner-img,
+.so-usp__banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+  -webkit-user-drag: none;
+}

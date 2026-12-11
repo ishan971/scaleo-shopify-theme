@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scale-O · Christmas & New Year Offer UI Plan (Client)</title>
+  <style>
+    :root {
+      --blue: #0c7fdf;
+      --blue-dark: #0a63b0;
+      --ink: #122033;
+      --muted: #5b6b7c;
+      --line: #d7e3ef;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --festive: #0f5c4c;
+      --gold: #c9a227;
+      --cream: #f7f1e6;
+      --red-soft: #b42318;
+      --ok: #0f7a4c;
+      --warn: #9a6700;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #dcecff 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #efe6c8 0%, transparent 45%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 80px;
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #0b3d34 0%, #0f5c4c 45%, #0c7fdf 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 60px rgba(12, 61, 52, 0.25);
+      margin-bottom: 28px;
+    }
+    .cover-kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .cover h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      max-width: 16ch;
+    }
+    .cover p {
+      margin: 0;
+      max-width: 62ch;
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .note {
+      background: #fff8e8;
+      border: 1px solid #f0d48a;
+      color: #6b4e00;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+    .note strong { color: #5a4100; }
+
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 36px;
+    }
+    .toc h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .toc a {
+      color: var(--blue-dark);
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    .section {
+      margin-bottom: 42px;
+      scroll-margin-top: 20px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .badge-p0 { background: #e8f8ef; color: var(--ok); }
+    .badge-p1 { background: #fff4d6; color: var(--warn); }
+    .badge-p2 { background: #eef3f8; color: var(--muted); }
+    .badge-skip { background: #f3f3f3; color: #666; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .mock {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(18, 32, 51, 0.06);
+    }
+    .mock-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f7fafc;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mock-body { padding: 0; }
+
+    .side {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+    }
+    .side h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .side p, .side li {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .side ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .side .why {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    /* Mock: marquee */
+    .mock-marquee {
+      background: linear-gradient(90deg, #0f5c4c, #0c7fdf);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .mock-marquee span.dot { opacity: 0.55; }
+
+    /* Mock: hero */
+    .mock-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      min-height: 280px;
+      background: linear-gradient(135deg, #f7f1e6 0%, #eef7ff 100%);
+    }
+    @media (max-width: 700px) {
+      .mock-hero { grid-template-columns: 1fr; }
+    }
+    .mock-hero-copy {
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      background: #0f5c4c;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .mock-hero h3 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.15;
+      max-width: 14ch;
+    }
+    .mock-hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 36ch;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--festive);
+      border: 1.5px solid var(--festive);
+    }
+    .countdown {
+      display: inline-flex;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--festive);
+      font-weight: 700;
+    }
+    .countdown b {
+      background: #fff;
+      border: 1px solid #d9e7c8;
+      border-radius: 8px;
+      padding: 4px 8px;
+      min-width: 42px;
+      text-align: center;
+    }
+    .mock-hero-visual {
+      position: relative;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(201,162,39,0.25), transparent 40%),
+        linear-gradient(160deg, #0f5c4c, #0c7fdf);
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(6px);
+      border-radius: 18px;
+      padding: 18px 16px;
+      width: min(240px, 100%);
+    }
+    .product-card .tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #1a1400;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .product-card strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .product-card small { opacity: 0.85; }
+
+    /* Mock: cart */
+    .mock-cart {
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .cart-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .cart-offer {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #eef8ff;
+      border: 1px solid #cfe6f8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .cart-offer .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .cart-offer strong { display: block; font-size: 14px; }
+    .cart-offer span { font-size: 12px; color: var(--muted); }
+    .coupon {
+      border: 1px dashed #b7d3ea;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      background: #fff;
+      font-size: 13px;
+    }
+    .coupon code {
+      background: #f0f7fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+    .apply {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Mock: collection */
+    .mock-collection {
+      padding: 18px;
+      background: linear-gradient(180deg, #f7f1e6, #fff 55%);
+    }
+    .collection-banner {
+      border-radius: 16px;
+      border: 1px solid #e7dcc2;
+      background: #fffdf8;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .collection-banner h3 { margin: 0 0 6px; font-size: 20px; }
+    .collection-banner p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    /* Mock: PDP */
+    .mock-pdp {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+    }
+    @media (max-width: 700px) {
+      .mock-pdp { grid-template-columns: 1fr; }
+    }
+    .pdp-img {
+      background: linear-gradient(145deg, #eaf4ff, #f7f1e6);
+      border-radius: 14px;
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid var(--line);
+    }
+    .sale-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--festive);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .pdp-copy h3 { margin: 0 0 6px; }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .price-now { font-size: 24px; font-weight: 800; color: var(--ink); }
+    .price-was { color: var(--muted); text-decoration: line-through; }
+    .save { color: var(--ok); font-weight: 700; font-size: 13px; }
+    .sticky-bar {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.04);
+    }
+
+    /* Mock: plans */
+    .mock-plans { padding: 18px; }
+    .plans-strip {
+      background: linear-gradient(90deg, #0f5c4c, #0c7fdf);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .plan-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 700px) {
+      .plan-cards { grid-template-columns: 1fr; }
+    }
+    .plan-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+      position: relative;
+    }
+    .plan-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201,162,39,0.25);
+    }
+    .plan-card .best {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--gold);
+      color: #1a1400;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .plan-card h4 { margin: 0 0 4px; font-size: 15px; }
+    .plan-card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .plan-card .amt { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+
+    /* Mock: popup */
+    .mock-popup {
+      min-height: 260px;
+      background:
+        linear-gradient(rgba(18,32,51,0.45), rgba(18,32,51,0.45)),
+        linear-gradient(135deg, #dcecff, #f7f1e6);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .popup-card {
+      width: min(360px, 100%);
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .popup-card h3 { margin: 0 0 8px; font-size: 22px; }
+    .popup-card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .popup-card input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font: inherit;
+    }
+
+    .timeline {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 36px;
+    }
+    .timeline h2 { margin: 0 0 14px; font-size: 18px; }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 800px) {
+      .timeline-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .t-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafcfe;
+    }
+    .t-card strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .t-card span { font-size: 12px; color: var(--muted); }
+
+    .summary {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .summary h2 { margin: 0 0 10px; }
+    .summary table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .summary th, .summary td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 10px 8px;
+      vertical-align: top;
+    }
+    .summary th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="cover">
+      <div class="cover-kicker">Client review plan · No live website changes yet</div>
+      <h1>Christmas &amp; New Year Offer UI Plan</h1>
+      <p>
+        One campaign, two moments: Christmas offer + New Year offer on the same Scale-O sale.
+        Each mock below uses the same colors and sections. Website theme files stay untouched until you approve.
+      </p>
+      <div class="cover-meta">
+        <span class="pill">Brand: Scale-O</span>
+        <span class="pill">Christmas window: now → 25 Dec</span>
+        <span class="pill">New Year window: 26 Dec → 5 Jan</span>
+        <span class="pill">Offer: ₹500–₹1000 off + Free shipping</span>
+        <span class="pill">CTAs: Shop · Plans · 6-month trial</span>
+      </div>
+    </header>
+
+    <div class="note">
+      <strong>Important:</strong> This file is a client preview only
+      (<code>docs/December/Report/scale-o-christmas-new-year-offer-ui-plan.html</code>).
+      Opening it in a browser does <strong>not</strong> change scale-o.com.
+      Colors stay as in this plan. No new palette.
+    </div>
+
+    <nav class="toc">
+      <h2>Show one by one</h2>
+      <ol>
+        <li><a href="#offer">Christmas + New Year offer structure</a></li>
+        <li><a href="#timeline">Christmas to New Year timeline</a></li>
+        <li><a href="#s1">1. Top marquee bar (P0)</a></li>
+        <li><a href="#s2">2. Homepage hero Christmas &amp; New Year slide (P0)</a></li>
+        <li><a href="#s2b">2b. Gift for parents / new house line (P1)</a></li>
+        <li><a href="#s3">3. Cart drawer coupons (P0)</a></li>
+        <li><a href="#s4">4. Collection banner strip (P1)</a></li>
+        <li><a href="#s5">5. Product page badge + sticky ATC (P1)</a></li>
+        <li><a href="#s6">6. Plans page Christmas &amp; New Year strip (P1)</a></li>
+        <li><a href="#s7">7. Email / popup capture (P2)</a></li>
+        <li><a href="#summary">Final do / skip summary</a></li>
+      </ol>
+    </nav>
+
+    <section class="section" id="offer">
+      <div class="section-head">
+        <h2>Christmas + New Year offer structure</h2>
+        <span class="badge badge-p0">Sales core</span>
+      </div>
+      <div class="side">
+        <h3>Same offer for both moments</h3>
+        <ul>
+          <li><strong>Offer name:</strong> Christmas &amp; New Year Offer</li>
+          <li><strong>Main:</strong> ₹500 to ₹1000 off + Free shipping Pan India</li>
+          <li><strong>Christmas focus:</strong> home ready for guests, less chalk before visits</li>
+          <li><strong>New Year focus:</strong> start the year with a tank reset and cleaner fittings</li>
+          <li><strong>Deadline:</strong> one end date for both · 5 January 2027</li>
+          <li><strong>AOV boost:</strong> Semi / Centi or Plans during Christmas and New Year</li>
+          <li><strong>Risk remover:</strong> 6-month trial CTA next to Shop</li>
+        </ul>
+        <p class="why">
+          Why this sells: one clear Christmas &amp; New Year Offer, same rupee off, same colors,
+          copy shifts by date. No extra theme colors. No medical scare.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="timeline">
+        <h2>Christmas to New Year timeline</h2>
+        <div class="timeline-grid">
+          <div class="t-card">
+            <strong>Now → 24 Dec · Christmas</strong>
+            <span>Christmas Offer live · guests + home care · ₹ off + free shipping · hero + marquee</span>
+          </div>
+          <div class="t-card">
+            <strong>25 → 31 Dec · Bridge</strong>
+            <span>Christmas last chance + New Year coming · Semi/Centi / plan push</span>
+          </div>
+          <div class="t-card">
+            <strong>1 → 5 Jan · New Year</strong>
+            <span>New Year Offer · tank reset message · trial CTA heavier</span>
+          </div>
+          <div class="t-card">
+            <strong>After 5 Jan</strong>
+            <span>Remove Christmas &amp; New Year UI · keep normal offer if needed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 Marquee -->
+    <section class="section" id="s1">
+      <div class="section-head">
+        <h2>1. Top marquee bar</h2>
+        <span class="badge badge-p0">P0 · Highest impact</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>Header marquee</span></div>
+          <div class="mock-body">
+            <div class="mock-marquee">
+              Christmas &amp; New Year Offer · Get ₹500 to ₹1000 Off + Free Shipping · Ends 5 Jan
+              <span class="dot">•</span>
+              Christmas: home ready for guests · New Year: tank reset · Shop Mini Semi Centi
+              <span class="dot">•</span>
+              Christmas &amp; New Year Offer · Book 6-Month Trial · Ends 5 Jan
+            </div>
+            <div style="padding:14px 16px;font-size:13px;color:var(--muted);background:#fff;">
+              Keep current colors. Replace only the offer line: always say Christmas &amp; New Year Offer + end date + link.
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Update existing marquee text only</li>
+            <li>Name both: Christmas &amp; New Year Offer</li>
+            <li>Add end date for urgency</li>
+            <li>Link to collection / plans</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> Seen on every page. Announces Christmas and New Year in one line without redesign.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2 Hero -->
+    <section class="section" id="s2">
+      <div class="section-head">
+        <h2>2. Homepage hero Christmas &amp; New Year slide</h2>
+        <span class="badge badge-p0">P0 · Highest impact</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>First hero slide</span></div>
+          <div class="mock-body">
+            <div class="mock-hero">
+              <div class="mock-hero-copy">
+                <span class="eyebrow">Christmas &amp; New Year Offer</span>
+                <h3>Christmas guests. New Year cleaner water path.</h3>
+                <p>Gift for parents or a new house tank. ₹500–₹1000 off Mini, Semi &amp; Centi. Free shipping. Ends 5 Jan.</p>
+                <div class="countdown">
+                  Ends in <b>26</b>d <b>08</b>h <b>12</b>m
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#">Shop Christmas &amp; New Year Offer</a>
+                  <a class="btn btn-ghost" href="#">Book 6-Month Trial</a>
+                </div>
+              </div>
+              <div class="mock-hero-visual">
+                <div class="product-card">
+                  <span class="tag">XMAS + NY</span>
+                  <strong>Scale-O Tank Insert</strong>
+                  <small>Salt-free · No electricity · Whole-house path</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Add 1 Christmas &amp; New Year slide as first slide</li>
+            <li>Keep existing 3 product slides after it</li>
+            <li>Same colors as this plan</li>
+            <li>Optional countdown on this slide only</li>
+            <li>Two CTAs: Shop + Trial</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> First viewport sells both Christmas and New Year. Trial CTA catches buyers who need trust before pay.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2b Gift / new house -->
+    <section class="section" id="s2b">
+      <div class="section-head">
+        <h2>2b. Gift for parents / new house line</h2>
+        <span class="badge badge-p1">P1 · Strong for India New Year</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>Hero subline + Plans callout</span></div>
+          <div class="mock-body">
+            <div class="mock-hero" style="min-height:auto;">
+              <div class="mock-hero-copy" style="padding:22px 20px;">
+                <span class="eyebrow">Christmas gift · New Year home</span>
+                <h3 style="max-width:18ch;">A useful gift for parents. A smart start for a new house.</h3>
+                <p>Drop Scale-O in the overhead tank. No salt bags. No electrician. Perfect when family visits for Christmas or when a new home starts the New Year.</p>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#">Gift a Scale-O</a>
+                  <a class="btn btn-ghost" href="#">Size for new house</a>
+                </div>
+              </div>
+              <div class="mock-hero-visual" style="min-height:200px;">
+                <div class="product-card">
+                  <span class="tag">GIFT / NEW HOME</span>
+                  <strong>Parents · New house</strong>
+                  <small>Christmas present that keeps working into New Year</small>
+                </div>
+              </div>
+            </div>
+            <div class="mock-plans" style="border-top:1px solid var(--line);">
+              <div class="plans-strip">
+                <span>Buying for parents or a new house? Start with Semi for most 1000–1500L tanks</span>
+                <span>Christmas &amp; New Year</span>
+              </div>
+              <div style="padding:4px 2px 0;font-size:13px;color:var(--muted);">
+                Same colors. Same offer. Extra line only on hero and/or plans page.
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Add gift-for-parents + new-house line on hero</li>
+            <li>Repeat short line on Plans strip</li>
+            <li>CTA options: Gift a Scale-O · Size for new house</li>
+            <li>Point sizing CTA to Mini / Semi / Centi or plans</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> Strong India New Year intent (parents’ home, new flat). Christmas gift angle without fake “gift box” packaging claims.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 Cart -->
+    <section class="section" id="s3">
+      <div class="section-head">
+        <h2>3. Cart drawer coupons</h2>
+        <span class="badge badge-p0">P0 · Highest impact</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>Cart promo panel</span></div>
+          <div class="mock-body">
+            <div class="mock-cart">
+              <div class="cart-box">
+                <div class="cart-offer">
+                  <div class="icon">%</div>
+                  <div>
+                    <strong>Christmas &amp; New Year offer ready</strong>
+                    <span>Apply coupon before checkout · Ends 5 Jan</span>
+                  </div>
+                </div>
+                <div class="coupon">
+                  <div><code>XMASNY500</code> · ₹500 off · Mini / Semi</div>
+                  <span class="apply">Apply</span>
+                </div>
+                <div class="coupon">
+                  <div><code>XMASNY1000</code> · ₹1000 off · Centi / Plans</div>
+                  <span class="apply">Apply</span>
+                </div>
+                <div class="coupon">
+                  <div><code>XMASNYSHIP</code> · Free shipping Pan India</div>
+                  <span class="apply">Apply</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Rename coupons to Christmas &amp; New Year names</li>
+            <li>Show end date in promo header</li>
+            <li>Keep plan-based logic you already have</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> Cart shoppers see Christmas and New Year together. Reduces drop-off at last step.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4 Collection -->
+    <section class="section" id="s4">
+      <div class="section-head">
+        <h2>4. Collection banner strip</h2>
+        <span class="badge badge-p1">P1 · Strong</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>Water softeners collection</span></div>
+          <div class="mock-body">
+            <div class="mock-collection">
+              <div class="collection-banner">
+                <div>
+                  <span class="eyebrow">Christmas &amp; New Year Offer</span>
+                  <h3>Choose Mini, Semi or Centi</h3>
+                  <p>Christmas &amp; New Year · ₹500–₹1000 off by tank size. Free shipping. Ends 5 Jan.</p>
+                </div>
+                <a class="btn btn-primary" href="#">View all sizes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Christmas &amp; New Year eyebrow on collection hero</li>
+            <li>Same offer line for consistency</li>
+            <li>Same colors as this plan</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> Shoppers from ads/hero still see Christmas and New Year offer on the listing page.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5 PDP -->
+    <section class="section" id="s5">
+      <div class="section-head">
+        <h2>5. Product page badge + sticky ATC</h2>
+        <span class="badge badge-p1">P1 · Strong</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>PDP</span></div>
+          <div class="mock-body">
+            <div class="mock-pdp">
+              <div class="pdp-img">
+                <span class="sale-badge">Christmas &amp; New Year</span>
+                <div style="font-size:48px;opacity:0.35;">Scale-O</div>
+              </div>
+              <div class="pdp-copy">
+                <h3>Scale-O Semi Water Softener</h3>
+                <p style="margin:0;color:var(--muted);font-size:13px;">For 1000–1500L overhead tanks</p>
+                <div class="price-row">
+                  <span class="price-now">₹X,XXX</span>
+                  <span class="price-was">₹Y,YYY</span>
+                  <span class="save">Christmas &amp; New Year save up to ₹1000</span>
+                </div>
+                <a class="btn btn-primary" href="#">Add to cart</a>
+                <div class="sticky-bar">
+                  <div style="font-size:12px;"><strong>Semi</strong><br /><span style="color:var(--muted);">Christmas &amp; New Year · Ends 5 Jan</span></div>
+                  <a class="btn btn-primary" href="#">Add to cart</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Small Christmas &amp; New Year badge</li>
+            <li>Sticky ATC line with end date</li>
+            <li>Do not redesign whole PDP</li>
+            <li>Same colors as this plan</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> Reminds Christmas and New Year offer at buy moment without clutter.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6 Plans -->
+    <section class="section" id="s6">
+      <div class="section-head">
+        <h2>6. Plans page Christmas &amp; New Year strip</h2>
+        <span class="badge badge-p1">P1 · Best AOV</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>/pages/water-softener-plans</span></div>
+          <div class="mock-body">
+            <div class="mock-plans">
+              <div class="plans-strip">
+                <span>Christmas &amp; New Year Plan Deal · Gift for parents or new house · Extra value on Semi / Centi</span>
+                <span>Ends 5 Jan</span>
+              </div>
+              <div class="plan-cards">
+                <div class="plan-card">
+                  <h4>Mini Plan</h4>
+                  <p>500–750L tanks</p>
+                  <div class="amt">₹500 off</div>
+                  <a class="btn btn-ghost" href="#">Choose</a>
+                </div>
+                <div class="plan-card featured">
+                  <span class="best">BEST FOR HOMES</span>
+                  <h4>Semi Plan</h4>
+                  <p>1000–1500L tanks</p>
+                  <div class="amt">₹750 off</div>
+                  <a class="btn btn-primary" href="#">Choose</a>
+                </div>
+                <div class="plan-card">
+                  <h4>Centi Plan</h4>
+                  <p>2000–2500L tanks</p>
+                  <div class="amt">₹1000 off</div>
+                  <a class="btn btn-ghost" href="#">Choose</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>One Christmas &amp; New Year strip above plan cards</li>
+            <li>Add gift for parents / new house in that strip</li>
+            <li>Highlight Semi as best pick for both moments</li>
+            <li>Optional bigger off on Centi</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> Highest AOV. Parents + new house buyers often pick Semi/Centi, not Mini.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7 Popup -->
+    <section class="section" id="s7">
+      <div class="section-head">
+        <h2>7. Email / popup capture</h2>
+        <span class="badge badge-p2">P2 · Nice to have</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock">
+          <div class="mock-label"><span>UI mock</span><span>Exit or timed popup</span></div>
+          <div class="mock-body">
+            <div class="mock-popup">
+              <div class="popup-card">
+                <span class="eyebrow">Christmas &amp; New Year</span>
+                <h3>Get the offer code</h3>
+                <p>Join Scale-O updates for Christmas Offer and New Year Offer details.</p>
+                <input type="email" placeholder="Email address" />
+                <a class="btn btn-primary" href="#" style="width:100%;">Send me the offer</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>What changes</h3>
+          <ul>
+            <li>Re-enable or add light popup / announcement</li>
+            <li>Collect emails for Christmas and New Year reminders</li>
+            <li>Keep frequency low (once per session)</li>
+          </ul>
+          <p class="why"><strong>Sale benefit:</strong> List for 24 Dec Christmas push and 1 Jan New Year push. Lower direct conversion than P0.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="summary">
+        <h2>Final do / skip summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Do now</th>
+              <th>Why</th>
+              <th>Skip / later</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Marquee + Hero + Cart with Christmas &amp; New Year Offer</td>
+              <td>Maximum sale lift for both moments</td>
+              <td>New color palette / full-site red theme</td>
+            </tr>
+            <tr>
+              <td>Collection + PDP + Plans with same offer name</td>
+              <td>Christmas and New Year stay consistent on path</td>
+              <td>Redesigning FAQ, certificates, blog layout</td>
+            </tr>
+            <tr>
+              <td>Optional email popup for both dates</td>
+              <td>24 Dec + 1 Jan reminder pushes</td>
+              <td>Snow animations / clutter overlays</td>
+            </tr>
+            <tr>
+              <td>Message: Christmas guests + New Year tank reset</td>
+              <td>Both moments, Scale-O honesty</td>
+              <td>Medical scare claims</td>
+            </tr>
+            <tr>
+              <td>Gift for parents / new house on hero + plans</td>
+              <td>Strong India New Year + Christmas gift intent</td>
+              <td>Fake gift-box packaging claims</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:16px 0 0;color:var(--muted);font-size:14px;">
+          After client approval, implementation can be done in theme editor / targeted section updates only.
+          This HTML file itself does not modify the live website. Colors stay as shown here.
+        </p>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Scale-O · Christmas &amp; New Year Offer UI Plan · For client review · 10 Dec 2026
+    </p>
+  </div>
+</body>
+</html>
